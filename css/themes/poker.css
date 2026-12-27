@@ -1,0 +1,667 @@
+/* ==========================================================================
+   Mathis's Theme: Full-Viewport Vintage Poker Felt ("Tapis de poker sombre")
+   All selectors strictly scoped under `.theme-poker`
+   ========================================================================== */
+
+.theme-poker {
+  /* Scoped smoky analog palette */
+  --poker-felt-light: #214534;
+  --poker-felt-mid: #163024;
+  --poker-felt-dark: #0a1610;
+  --poker-ink: #100d0a;
+  --poker-ivory: #f6efe0;
+  --poker-charcoal: #1c1815;
+  --poker-crimson: #b22d24;
+  --poker-crimson-deep: #8e231c;
+  --poker-gold: #c7a04b;
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding-top: calc(var(--safe-top) + 54px);
+  padding-right: calc(var(--safe-right) + 14px);
+  padding-bottom: calc(var(--safe-bottom) + 20px);
+  padding-left: calc(var(--safe-left) + 14px);
+  background-color: var(--poker-felt-mid);
+  background-image: radial-gradient(
+    ellipse at 50% 34%,
+    var(--poker-felt-light) 0%,
+    var(--poker-felt-mid) 46%,
+    #10231a 74%,
+    var(--poker-felt-dark) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Pure-CSS Inline SVG Wool Cloth Felt Grain Across Entire Viewport */
+.theme-poker::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.095;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* ==========================================================================
+   Centered Table Interaction Stage (`.poker-felt`)
+   ========================================================================== */
+
+.theme-poker .poker-felt {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 396px;
+  height: 316px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Inlaid Chalk/Gold Betting Arc & Faint Club Watermark */
+.theme-poker .theme-poker__felt-markings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Decorative Vintage Poker Chips (Pure CSS Flat Print)
+   ========================================================================== */
+
+.theme-poker .theme-poker__chips {
+  position: absolute;
+  right: 12px;
+  bottom: 18px;
+  width: 56px;
+  height: 58px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.theme-poker .theme-poker__chip {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: 2px 3px 0 var(--poker-ink);
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.theme-poker .theme-poker__chip::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--poker-gold);
+}
+
+.theme-poker .theme-poker__chip--dark {
+  right: 0;
+  bottom: 0;
+  background-color: var(--poker-charcoal);
+  border: 4px dashed var(--poker-gold);
+}
+
+.theme-poker .theme-poker__chip--dark::after {
+  background-color: #26201c;
+}
+
+.theme-poker .theme-poker__chip--crimson {
+  left: 0;
+  top: 0;
+  background-color: var(--poker-crimson);
+  border: 4px dashed var(--poker-ivory);
+}
+
+.theme-poker .theme-poker__chip--crimson::after {
+  background-color: var(--poker-crimson-deep);
+  border-color: var(--poker-ivory);
+}
+
+.theme-poker.is-revealed .theme-poker__chip--crimson {
+  animation: pokerChipNudge 460ms cubic-bezier(0.22, 0.85, 0.3, 1) both;
+}
+
+.theme-poker.is-revealed .theme-poker__chip--dark {
+  animation: pokerChipNudgeDark 460ms cubic-bezier(0.22, 0.85, 0.3, 1) both;
+}
+
+@keyframes pokerChipNudge {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  40% {
+    transform: translate(-3px, -2px) rotate(-6deg);
+  }
+  70% {
+    transform: translate(1px, 0) rotate(2deg);
+  }
+}
+
+@keyframes pokerChipNudgeDark {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  45% {
+    transform: translate(2px, 1px);
+  }
+}
+
+/* ==========================================================================
+   The Deck / Pioche (Layered Card Stack on Left Edge)
+   ========================================================================== */
+
+.theme-poker .theme-poker__deck-zone {
+  position: absolute;
+  left: 10px;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  z-index: 3;
+}
+
+.theme-poker .poker-deck {
+  position: relative;
+  width: 60px;
+  height: 86px;
+  padding: 3.5px;
+  border-radius: 5px;
+  background-color: var(--poker-ivory);
+  border: 1.5px solid var(--poker-ink);
+  box-shadow:
+    1px 1px 0 var(--poker-ivory),
+    2px 2px 0 var(--poker-ink),
+    3px 3px 0 var(--poker-ivory),
+    4px 4px 0 var(--poker-ink),
+    5px 5px 0 var(--poker-ivory),
+    6px 6px 0 var(--poker-ink),
+    8px 9px 0 rgba(10, 8, 6, 0.58);
+  transition:
+    transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 220ms ease-out;
+}
+
+.theme-poker .poker-deck:not(:disabled):active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    1px 1px 0 var(--poker-ivory),
+    2px 2px 0 var(--poker-ink),
+    3px 3px 0 var(--poker-ivory),
+    4px 4px 0 var(--poker-ink);
+}
+
+.theme-poker .poker-deck:disabled {
+  opacity: 0.72;
+  cursor: default;
+}
+
+/* Shared Vintage Crimson & Antique-Gold Geometric Card Back (Club Medallion) */
+.theme-poker .theme-poker__back-pattern {
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  background-color: var(--poker-crimson-deep);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(199, 160, 75, 0.28) 0px,
+      rgba(199, 160, 75, 0.28) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(199, 160, 75, 0.28) 0px,
+      rgba(199, 160, 75, 0.28) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+  border: 1.5px solid var(--poker-gold);
+  box-shadow:
+    inset 0 0 0 2px var(--poker-crimson-deep),
+    inset 0 0 0 3px rgba(199, 160, 75, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-poker .theme-poker__back-medallion {
+  width: 44%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background-color: var(--poker-crimson-deep);
+  border: 1.5px solid var(--poker-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--poker-gold);
+}
+
+.theme-poker .theme-poker__back-medallion svg {
+  width: 64%;
+  height: 64%;
+  display: block;
+}
+
+/* ==========================================================================
+   Center Chalk Deal Slot & 3D Playing Card
+   ========================================================================== */
+
+.theme-poker .theme-poker__slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(154px, 44vw, 178px);
+  aspect-ratio: 5 / 7;
+  transform: translate(-50%, -50%);
+  border-radius: 8px;
+  border: 1.5px dashed rgba(246, 239, 224, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+}
+
+.theme-poker .theme-poker__slot-mark {
+  width: 40px;
+  height: 40px;
+  color: rgba(199, 160, 75, 0.24);
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+}
+
+.theme-poker .theme-poker__slot.has-card .theme-poker__slot-mark {
+  opacity: 0;
+}
+
+/* 3D Perspective Stage */
+.theme-poker .theme-poker__card-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  -webkit-perspective: 1100px;
+  z-index: 5;
+}
+
+/* Outer Card Button (Handles Slide from Deck + Lift/Settle on Flip) */
+.theme-poker .theme-poker__card-motion {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 8px;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  will-change: transform;
+  --deal-dx: -110px;
+  --deal-dy: -40px;
+  --deal-scale: 0.42;
+}
+
+.theme-poker .theme-poker__card-motion:focus-visible {
+  outline: 3px dashed var(--poker-gold);
+  outline-offset: 4px;
+}
+
+.theme-poker .theme-poker__card-motion.is-dealing {
+  animation: pokerDealSlide 540ms cubic-bezier(0.22, 0.88, 0.26, 1) forwards;
+}
+
+@keyframes pokerDealSlide {
+  0% {
+    transform: translate3d(var(--deal-dx), var(--deal-dy), 0)
+      scale(var(--deal-scale)) rotate(-9deg);
+  }
+  74% {
+    transform: translate3d(0, 2px, 0) scale(1.015) rotate(-2deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.theme-poker .theme-poker__card-motion.is-flipping {
+  animation: pokerCardLift 860ms cubic-bezier(0.22, 0.82, 0.24, 1) forwards;
+}
+
+@keyframes pokerCardLift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  42% {
+    transform: translate3d(0, -11px, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Inner 3D Flipper */
+.theme-poker .theme-poker__card-flipper {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 850ms cubic-bezier(0.22, 0.82, 0.24, 1);
+  will-change: transform;
+}
+
+.theme-poker .theme-poker__card-flipper.is-instant {
+  transition: none;
+}
+
+.theme-poker .theme-poker__card-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* Shared Face Geometry (Back + Front) */
+.theme-poker .theme-poker__card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 2px solid var(--poker-ink);
+  box-shadow: 4px 5px 0 rgba(10, 8, 6, 0.62);
+  overflow: hidden;
+}
+
+/* Card Back Face */
+.theme-poker .theme-poker__card-back {
+  padding: 7px;
+  background-color: var(--poker-ivory);
+  transform: rotateY(0deg) translateZ(0.5px);
+}
+
+/* Card Front Face — Ace of Clubs Collector Card */
+.theme-poker .theme-poker__card-front {
+  background-color: var(--poker-ivory);
+  color: var(--poker-charcoal);
+  transform: rotateY(180deg) translateZ(0.5px);
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 10px;
+}
+
+.theme-poker .theme-poker__card-front.is-arming,
+.theme-poker .theme-poker__card-front.is-visible {
+  visibility: visible;
+}
+
+/* Double Antique-Gold / Charcoal Inner Card Frame */
+.theme-poker .theme-poker__card-frame {
+  position: absolute;
+  inset: 7px;
+  border: 1.5px solid var(--poker-gold);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.theme-poker .theme-poker__card-frame::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(28, 24, 21, 0.22);
+  border-radius: 2px;
+}
+
+/* Restrained Gold Corner Sheen on Reveal */
+.theme-poker .theme-poker__card-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image: linear-gradient(
+    120deg,
+    transparent 24%,
+    rgba(199, 160, 75, 0.28) 46%,
+    rgba(246, 239, 224, 0.45) 50%,
+    rgba(199, 160, 75, 0.22) 54%,
+    transparent 76%
+  );
+  transform: translateX(-120%);
+}
+
+.theme-poker.is-revealed .theme-poker__card-sheen {
+  animation: pokerGoldSheen 820ms ease-out 60ms both;
+}
+
+@keyframes pokerGoldSheen {
+  0% {
+    opacity: 0;
+    transform: translateX(-110%);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(120%);
+  }
+}
+
+/* Classic Playing Card Corner Indices ("A" + Club Pip) */
+.theme-poker .theme-poker__corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  color: var(--poker-charcoal);
+  pointer-events: none;
+}
+
+.theme-poker .theme-poker__corner--tl {
+  top: 11px;
+  left: 11px;
+}
+
+.theme-poker .theme-poker__corner--br {
+  right: 11px;
+  bottom: 11px;
+  transform: rotate(180deg);
+}
+
+.theme-poker .theme-poker__rank {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.theme-poker .theme-poker__pip {
+  width: 12px;
+  height: 12px;
+  margin-top: 1px;
+  display: block;
+}
+
+/* Engraved Ace of Clubs Center Emblem */
+.theme-poker .theme-poker__ace-emblem {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-poker .theme-poker__ace-club-svg {
+  width: 116px;
+  height: 126px;
+  display: block;
+}
+
+/* Sharp Centered Ivory Plaque Over the Ace of Clubs (Name Only) */
+.theme-poker .theme-poker__name-plaque {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 14px);
+  padding: 0.36rem 0.32rem 0.4rem;
+  background-color: var(--poker-ivory);
+  border-top: 1.5px solid var(--poker-charcoal);
+  border-bottom: 1.5px solid var(--poker-charcoal);
+  box-shadow:
+    inset 0 2px 0 var(--poker-gold),
+    inset 0 -2px 0 var(--poker-gold);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-poker .theme-poker__target-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 4.8vw, 1.44rem);
+  font-weight: 900;
+  line-height: 1.08;
+  color: var(--poker-charcoal);
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.theme-poker .theme-poker__target-name.is-long-name {
+  font-size: clamp(1rem, 4.1vw, 1.22rem);
+}
+
+/* ==========================================================================
+   Minimal Micro-UI Controls Below Table
+   ========================================================================== */
+
+.theme-poker .theme-poker__controls {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.theme-poker .theme-poker__action-btn {
+  min-height: 52px;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  box-shadow: 4px 4px 0 var(--poker-ink);
+}
+
+.theme-poker .theme-poker__action-btn:active {
+  box-shadow: 0 0 0 var(--poker-ink);
+}
+
+.theme-poker .theme-poker__skip-btn {
+  min-height: 44px;
+  padding: 0.25rem 0.6rem;
+  color: rgba(246, 239, 224, 0.8);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.theme-poker .theme-poker__skip-btn:active {
+  color: var(--poker-gold);
+}
+
+.theme-poker .theme-poker__skip-btn:focus-visible {
+  outline: 3px dashed var(--poker-gold);
+  outline-offset: 3px;
+}
+
+/* Generous Centered Fit for 360x640 Smartphones */
+@media (max-height: 670px) {
+  .theme-poker {
+    gap: 0.9rem;
+  }
+
+  .theme-poker .poker-felt {
+    height: 280px;
+  }
+
+  .theme-poker .theme-poker__deck-zone {
+    left: 8px;
+    top: 18px;
+  }
+
+  .theme-poker .poker-deck {
+    width: 54px;
+    height: 78px;
+  }
+
+  .theme-poker .theme-poker__slot {
+    width: clamp(144px, 42vw, 164px);
+  }
+
+  .theme-poker .theme-poker__ace-club-svg {
+    width: 104px;
+    height: 112px;
+  }
+
+  .theme-poker .theme-poker__chips {
+    right: 8px;
+    bottom: 12px;
+    transform: scale(0.9);
+    transform-origin: bottom right;
+  }
+}
+
+/* Reduced Motion Accessibility — Clean Crossfade, Zero 3D Spin or Slide */
+@media (prefers-reduced-motion: reduce) {
+  .theme-poker .theme-poker__card-motion.is-dealing,
+  .theme-poker .theme-poker__card-motion.is-flipping,
+  .theme-poker.is-revealed .theme-poker__card-sheen,
+  .theme-poker.is-revealed .theme-poker__chip--crimson,
+  .theme-poker.is-revealed .theme-poker__chip--dark {
+    animation: none !important;
+  }
+
+  .theme-poker .theme-poker__card-flipper {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .theme-poker .theme-poker__card-front {
+    transform: none !important;
+    opacity: 0;
+    transition: opacity 180ms ease-out;
+  }
+
+  .theme-poker .theme-poker__card-flipper.is-flipped .theme-poker__card-back {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .theme-poker .theme-poker__card-flipper.is-flipped .theme-poker__card-front {
+    opacity: 1;
+    visibility: visible;
+  }
+}

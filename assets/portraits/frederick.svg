@@ -1,0 +1,307 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+  <defs>
+    <clipPath id="fish-body-clip">
+      <path d="M 196 134 C 190 116, 174 102, 152 94 C 124 84, 94 94, 78 122 C 66 144, 66 170, 72 195 L 86 202 C 94 170, 112 140, 138 140 C 158 140, 174 148, 188 147 C 192 147, 194 144, 195 141 L 184 140 L 196 134 Z" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="0" y="0" width="240" height="300" fill="#f4ebd6" />
+
+  
+  <g fill="none" stroke="#1f1a16" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 14 26 L 14 14 L 26 14" />
+    <path d="M 214 14 L 226 14 L 226 26" />
+    <path d="M 14 274 L 14 286 L 26 286" />
+    <path d="M 214 286 L 226 286 L 226 274" />
+  </g>
+  <g fill="#e3b448" stroke="#1f1a16" stroke-width="1.2">
+    <circle cx="19" cy="19" r="2.2" />
+    <circle cx="221" cy="19" r="2.2" />
+    <circle cx="19" cy="281" r="2.2" />
+    <circle cx="221" cy="281" r="2.2" />
+  </g>
+
+  
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 120 132 L 114 44 L 126 44 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.4" />
+    <path d="M 120 132 L 154 50 L 166 56 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.4" />
+    <path d="M 120 132 L 190 74 L 198 84 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.4" />
+    <path d="M 120 132 L 210 112 L 212 124 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.4" />
+    <path d="M 120 132 L 204 156 L 198 168 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.4" />
+    <path d="M 120 132 L 74 56 L 86 50 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.4" />
+    <path d="M 120 132 L 42 84 L 50 74 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.4" />
+    <path d="M 120 132 L 28 124 L 30 112 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.4" />
+    <path d="M 120 132 L 36 164 L 30 152 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.4" />
+
+    
+    <g fill="none" stroke="#e3b448" stroke-width="2.2">
+      <line x1="120" y1="132" x2="140" y2="48" />
+      <line x1="120" y1="132" x2="178" y2="62" />
+      <line x1="120" y1="132" x2="206" y2="96" />
+      <line x1="120" y1="132" x2="210" y2="140" />
+      <line x1="120" y1="132" x2="188" y2="180" />
+      <line x1="120" y1="132" x2="100" y2="48" />
+      <line x1="120" y1="132" x2="62" y2="62" />
+      <line x1="120" y1="132" x2="34" y2="96" />
+      <line x1="120" y1="132" x2="30" y2="140" />
+      <line x1="120" y1="132" x2="48" y2="176" />
+    </g>
+    <g fill="none" stroke="#1f1a16" stroke-width="1.1">
+      <line x1="120" y1="132" x2="140" y2="48" />
+      <line x1="120" y1="132" x2="178" y2="62" />
+      <line x1="120" y1="132" x2="206" y2="96" />
+      <line x1="120" y1="132" x2="210" y2="140" />
+      <line x1="120" y1="132" x2="100" y2="48" />
+      <line x1="120" y1="132" x2="62" y2="62" />
+      <line x1="120" y1="132" x2="34" y2="96" />
+      <line x1="120" y1="132" x2="30" y2="140" />
+    </g>
+
+    
+    <circle cx="120" cy="132" r="46" fill="#f4ebd6" stroke="none" />
+  </g>
+
+  
+  <g stroke="#1f1a16" stroke-width="1.3" stroke-linejoin="round">
+    <path d="M 48 56 L 50.5 62.5 L 57 65 L 50.5 67.5 L 48 74 L 45.5 67.5 L 39 65 L 45.5 62.5 Z" fill="#2b4f8c" />
+    <path d="M 192 50 L 194.5 56.5 L 201 59 L 194.5 61.5 L 192 68 L 189.5 61.5 L 183 59 L 189.5 56.5 Z" fill="#e3b448" />
+    <path d="M 206 100 L 207.8 104.2 L 212 106 L 207.8 107.8 L 206 112 L 204.2 107.8 L 200 106 L 204.2 104.2 Z" fill="#2b4f8c" />
+    <path d="M 34 114 L 35.8 118.2 L 40 120 L 35.8 121.8 L 34 126 L 32.2 121.8 L 28 120 L 32.2 118.2 Z" fill="#e3b448" />
+    <path d="M 146 42 L 147.6 45.4 L 151 47 L 147.6 48.6 L 146 52 L 144.4 48.6 L 141 47 L 144.4 45.4 Z" fill="#2b4f8c" />
+    <path d="M 88 46 L 89.6 49.4 L 93 51 L 89.6 52.6 L 88 56 L 86.4 52.6 L 83 51 L 86.4 49.4 Z" fill="#e3b448" />
+  </g>
+
+  
+  <g stroke="#1f1a16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 28 228 C 36 206, 56 198, 72 206 C 64 212, 68 222, 82 216 C 96 208, 108 196, 126 200 C 138 202, 146 212, 138 218 C 152 204, 174 198, 190 208 C 204 216, 210 226, 214 238 L 26 238 Z" fill="#2b4f8c" />
+    
+    <path d="M 38 218 C 46 208, 58 206, 66 210" fill="none" stroke="#fffdf7" stroke-width="2.2" />
+    <path d="M 104 210 C 114 202, 126 202, 134 208" fill="none" stroke="#fffdf7" stroke-width="2.2" />
+    <path d="M 162 210 C 174 204, 186 208, 194 216" fill="none" stroke="#fffdf7" stroke-width="2.2" />
+  </g>
+
+  
+  
+  
+
+  
+  <g stroke="#1f1a16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 146 93 C 138 72, 122 64, 104 68 C 96 70, 90 76, 93 84 C 84 86, 78 96, 84 112 L 146 93 Z" fill="#c84332" stroke-width="2.4" />
+    
+    <path d="M 142 93 C 128 84, 108 86, 86 106" fill="none" stroke="#e3b448" stroke-width="3.2" />
+    
+    <g fill="none" stroke="#1f1a16" stroke-width="1.5">
+      <path d="M 136 91 C 132 80, 126 73, 120 69" />
+      <path d="M 126 90 C 121 79, 115 72, 108 69" />
+      <path d="M 116 91 C 110 81, 104 76, 98 73" />
+      <path d="M 106 94 C 100 86, 94 84, 90 83" />
+      <path d="M 96 99 C 90 94, 86 93, 82 94" />
+    </g>
+  </g>
+
+  
+  <path d="M 70 154 C 58 156, 56 168, 68 174 Z" fill="#c84332" stroke="#1f1a16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <g stroke="#1f1a16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 124 143 C 116 156, 112 168, 122 174 C 130 172, 134 158, 134 142 Z" fill="#c84332" stroke-width="2.4" />
+    <line x1="127" y1="145" x2="120" y2="167" stroke-width="1.4" />
+    <line x1="131" y1="145" x2="126" y2="168" stroke-width="1.4" />
+  </g>
+
+  
+  <g stroke="#1f1a16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 96 174 C 106 180, 112 192, 102 200 C 94 198, 88 190, 90 182 Z" fill="#c84332" stroke-width="2.4" />
+    <line x1="94" y1="180" x2="103" y2="193" stroke-width="1.4" />
+  </g>
+
+  
+  <g stroke="#1f1a16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 73 193 C 62 184, 46 180, 36 188 C 44 198, 52 204, 58 208 C 52 214, 48 224, 54 234 C 66 230, 78 218, 86 202 Z" fill="#c84332" stroke-width="2.4" />
+    
+    <path d="M 74 195 C 67 194, 62 199, 63 206 C 69 208, 76 206, 82 201 Z" fill="#e3b448" stroke-width="1.5" />
+    
+    <g fill="none" stroke="#1f1a16" stroke-width="1.5">
+      <path d="M 70 194 C 60 190, 50 188, 42 189" />
+      <path d="M 68 198 C 58 197, 52 197, 46 198" />
+      <path d="M 74 204 C 67 212, 60 220, 55 227" />
+      <path d="M 79 204 C 73 214, 67 222, 62 228" />
+    </g>
+  </g>
+
+  
+  <g clip-path="url(#fish-body-clip)">
+    
+    <rect x="60" y="80" width="144" height="130" fill="#e3b448" />
+
+    
+    <path d="M 196 134 C 190 116, 174 102, 152 94 C 124 84, 94 94, 78 122 C 66 144, 66 170, 72 195 L 80 198 C 76 172, 78 148, 92 128 C 106 108, 128 102, 152 110 C 170 116, 182 124, 194 136 Z" fill="#3e6a4f" stroke="#1f1a16" stroke-width="1.6" />
+
+    
+    <path d="M 84 204 C 92 170, 110 132, 138 130 C 158 129, 174 138, 194 140 L 194 154 L 84 204 Z" fill="#fffdf7" stroke="#1f1a16" stroke-width="1.6" />
+
+    
+    
+    <g stroke="#1f1a16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 148 105 C 141 105, 138 112, 144 116 C 149 116, 152 110, 148 105 Z" fill="#3e6a4f" />
+      <path d="M 146 116 C 139 116, 136 123, 142 127 C 147 127, 150 121, 146 116 Z" fill="#e3b448" />
+      <path d="M 146 127 C 139 127, 137 134, 143 137 C 148 137, 150 131, 146 127 Z" fill="#fffdf7" />
+
+      
+      <path d="M 136 101 C 129 101, 126 108, 132 112 C 137 112, 140 106, 136 101 Z" fill="#3e6a4f" />
+      <path d="M 134 112 C 127 112, 124 119, 130 123 C 135 123, 138 117, 134 112 Z" fill="#e3b448" />
+      <path d="M 133 123 C 126 123, 124 130, 130 134 C 135 134, 137 128, 133 123 Z" fill="#fffdf7" />
+
+      
+      <path d="M 122 100 C 115 100, 113 107, 119 111 C 124 111, 126 105, 122 100 Z" fill="#3e6a4f" />
+      <path d="M 121 111 C 114 111, 112 118, 118 122 C 123 122, 125 116, 121 111 Z" fill="#e3b448" />
+      <path d="M 120 122 C 113 122, 112 129, 118 133 C 123 133, 124 127, 120 122 Z" fill="#fffdf7" />
+
+      
+      <path d="M 108 104 C 102 105, 100 112, 106 116 C 111 115, 113 109, 108 104 Z" fill="#3e6a4f" />
+      <path d="M 108 116 C 102 117, 100 124, 106 127 C 111 126, 113 120, 108 116 Z" fill="#e3b448" />
+      <path d="M 109 127 C 103 129, 102 135, 108 138 C 113 137, 114 131, 109 127 Z" fill="#fffdf7" />
+
+      
+      <path d="M 96 113 C 90 115, 89 122, 95 125 C 100 124, 101 118, 96 113 Z" fill="#3e6a4f" />
+      <path d="M 97 125 C 91 127, 90 134, 96 137 C 101 136, 102 130, 97 125 Z" fill="#e3b448" />
+      <path d="M 99 137 C 93 139, 92 145, 98 148 C 103 146, 104 141, 99 137 Z" fill="#fffdf7" />
+
+      
+      <path d="M 86 128 C 80 131, 80 138, 86 140 C 91 138, 91 132, 86 128 Z" fill="#3e6a4f" />
+      <path d="M 88 140 C 82 143, 82 150, 88 152 C 93 150, 93 144, 88 140 Z" fill="#e3b448" />
+      <path d="M 91 152 C 85 155, 85 161, 91 163 C 96 161, 96 155, 91 152 Z" fill="#fffdf7" />
+
+      
+      <path d="M 80 146 C 74 150, 75 157, 81 158 C 86 156, 85 150, 80 146 Z" fill="#3e6a4f" />
+      <path d="M 83 159 C 77 163, 78 170, 84 171 C 89 169, 88 163, 83 159 Z" fill="#e3b448" />
+      <path d="M 82 172 C 76 176, 77 182, 83 183 C 88 181, 87 176, 82 172 Z" fill="#e3b448" />
+    </g>
+
+    
+    <g fill="none" stroke="#1f1a16" stroke-width="1.3" stroke-linecap="round">
+      
+      <line x1="158" y1="96" x2="154" y2="104" />
+      <line x1="146" y1="92" x2="143" y2="100" />
+      <line x1="134" y1="90" x2="132" y2="98" />
+      <line x1="122" y1="90" x2="122" y2="98" />
+      <line x1="110" y1="93" x2="112" y2="101" />
+      <line x1="98" y1="100" x2="102" y2="107" />
+      <line x1="88" y1="109" x2="94" y2="115" />
+      <line x1="79" y1="122" x2="86" y2="127" />
+      <line x1="73" y1="136" x2="80" y2="140" />
+      <line x1="70" y1="152" x2="77" y2="155" />
+      <line x1="70" y1="168" x2="77" y2="170" />
+
+      
+      <line x1="166" y1="140" x2="162" y2="147" />
+      <line x1="156" y1="138" x2="153" y2="145" />
+      <line x1="146" y1="136" x2="144" y2="143" />
+      <line x1="136" y1="136" x2="135" y2="142" />
+      <line x1="126" y1="137" x2="127" y2="144" />
+      <line x1="116" y1="141" x2="119" y2="148" />
+      <line x1="106" y1="148" x2="111" y2="155" />
+      <line x1="98" y1="158" x2="104" y2="164" />
+    </g>
+
+    
+    <path d="M 157 98 C 149 112, 148 128, 156 144" fill="none" stroke="#1f1a16" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M 162 103 C 155 115, 154 128, 161 142" fill="none" stroke="#1f1a16" stroke-width="1.5" stroke-linecap="round" />
+    
+    <g fill="none" stroke="#1f1a16" stroke-width="1.2" stroke-linecap="round">
+      <line x1="157" y1="116" x2="164" y2="118" />
+      <line x1="156" y1="122" x2="163" y2="124" />
+      <line x1="157" y1="128" x2="164" y2="130" />
+      <line x1="159" y1="134" x2="166" y2="136" />
+    </g>
+  </g>
+
+  
+  <path d="M 196 134 C 190 116, 174 102, 152 94 C 124 84, 94 94, 78 122 C 66 144, 66 170, 72 195 L 86 202 C 94 170, 112 140, 138 140 C 158 140, 174 148, 188 147 C 192 147, 194 144, 195 141 L 184 140 L 196 134 Z" fill="none" stroke="#1f1a16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <g stroke="#1f1a16" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 167 119 C 171 115, 177 115, 181 119" fill="none" stroke-width="1.8" />
+    
+    <circle cx="174" cy="126" r="6.6" fill="#fffdf7" stroke-width="2.2" />
+    
+    <circle cx="175" cy="126" r="4.2" fill="#e3b448" stroke-width="1.4" />
+    
+    <circle cx="175.6" cy="126" r="2.3" fill="#1f1a16" stroke="none" />
+    
+    <circle cx="174.2" cy="124.6" r="1" fill="#fffdf7" stroke="none" />
+    
+    <circle cx="186" cy="129" r="1.4" fill="#1f1a16" stroke="none" />
+    
+    <path d="M 178 141 C 182 141, 185 140, 189 139" fill="none" stroke-width="2" />
+    
+    <path d="M 185 146 C 185 152, 181 155, 177 154" fill="none" stroke-width="1.9" />
+  </g>
+
+  
+  <g stroke="#1f1a16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 153 136 C 142 146, 134 158, 137 170 C 148 168, 160 156, 162 142 Z" fill="#c84332" stroke-width="2.4" />
+    <path d="M 154 139 C 149 144, 146 148, 146 153 C 151 151, 155 147, 158 142 Z" fill="#e3b448" stroke-width="1.4" />
+    <line x1="154" y1="142" x2="142" y2="164" stroke-width="1.4" />
+    <line x1="158" y1="143" x2="148" y2="164" stroke-width="1.4" />
+  </g>
+
+  
+  
+  
+
+  
+  <g stroke="#1f1a16" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 62 214 C 54 204, 52 194, 60 188 C 60 198, 66 204, 72 208" fill="#fffdf7" />
+    <path d="M 88 214 C 94 202, 102 194, 110 194 C 102 202, 100 208, 102 214" fill="#fffdf7" />
+  </g>
+
+  
+  <g stroke="#1f1a16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 24 248 C 34 226, 56 218, 76 226 C 84 214, 100 208, 114 216 C 122 220, 122 228, 114 230 C 126 216, 148 212, 166 222 C 174 212, 192 210, 206 222 C 212 228, 216 238, 216 250 L 24 250 Z" fill="#2b4f8c" />
+    
+    <path d="M 34 236 C 46 226, 60 226, 70 232" fill="none" stroke="#fffdf7" stroke-width="2.4" />
+    <path d="M 84 224 C 94 216, 106 216, 114 222" fill="none" stroke="#fffdf7" stroke-width="2.4" />
+    <path d="M 134 224 C 146 218, 158 220, 166 228" fill="none" stroke="#fffdf7" stroke-width="2.4" />
+    <path d="M 176 222 C 186 216, 198 218, 206 228" fill="none" stroke="#fffdf7" stroke-width="2.4" />
+  </g>
+
+  
+  <g stroke="#1f1a16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 22 254 C 34 238, 54 234, 68 244 C 76 234, 96 230, 112 242 C 124 230, 144 230, 158 242 C 172 232, 194 234, 218 252 C 206 262, 184 266, 162 262 C 142 266, 118 266, 98 262 C 74 266, 44 266, 22 254 Z" fill="#2b4f8c" />
+    
+    <path d="M 46 256 C 62 250, 78 250, 94 256" fill="none" stroke="#3e6a4f" stroke-width="3.2" />
+    <path d="M 118 256 C 134 250, 150 250, 166 256" fill="none" stroke="#3e6a4f" stroke-width="3.2" />
+    
+    <path d="M 36 248 C 46 242, 58 242, 66 249" fill="none" stroke="#fffdf7" stroke-width="2.2" />
+    <path d="M 80 244 C 92 238, 104 239, 112 247" fill="none" stroke="#fffdf7" stroke-width="2.2" />
+    <path d="M 126 244 C 138 238, 150 239, 158 247" fill="none" stroke="#fffdf7" stroke-width="2.2" />
+    <path d="M 172 246 C 184 240, 196 242, 206 249" fill="none" stroke="#fffdf7" stroke-width="2.2" />
+    
+    <g fill="none" stroke="#1f1a16" stroke-width="1.3">
+      <line x1="42" y1="258" x2="62" y2="258" />
+      <line x1="82" y1="257" x2="104" y2="257" />
+      <line x1="126" y1="258" x2="148" y2="258" />
+      <line x1="170" y1="257" x2="192" y2="257" />
+      <line x1="60" y1="262" x2="84" y2="262" />
+      <line x1="146" y1="262" x2="172" y2="262" />
+    </g>
+  </g>
+
+  
+  <g stroke="#1f1a16" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 46 154 C 46 154, 41 161, 43 165 C 45 168, 49 167, 50 164 C 51 160, 46 154, 46 154 Z" fill="#fffdf7" />
+    <path d="M 56 134 C 56 134, 52 140, 54 143 C 56 145, 59 144, 59 141 C 60 138, 56 134, 56 134 Z" fill="#2b4f8c" />
+    <path d="M 108 176 C 108 176, 103 182, 105 186 C 107 188, 111 187, 111 184 C 112 180, 108 176, 108 176 Z" fill="#fffdf7" />
+    <path d="M 136 180 C 136 180, 132 186, 134 189 C 136 191, 139 190, 140 187 C 140 184, 136 180, 136 180 Z" fill="#2b4f8c" />
+    <path d="M 172 172 C 172 172, 168 178, 170 182 C 172 184, 176 183, 176 180 C 177 176, 172 172, 172 172 Z" fill="#fffdf7" />
+    <path d="M 200 156 C 200 156, 196 162, 198 166 C 200 168, 203 167, 204 164 C 204 160, 200 156, 200 156 Z" fill="#2b4f8c" />
+    <circle cx="94" cy="190" r="2.6" fill="#fffdf7" />
+    <circle cx="154" cy="186" r="2.4" fill="#fffdf7" />
+    <circle cx="188" cy="168" r="2.2" fill="#e3b448" />
+  </g>
+</svg>

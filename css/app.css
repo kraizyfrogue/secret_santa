@@ -1,0 +1,661 @@
+/* ==========================================================================
+   Application Views, Stamps, Taped Cards & Tactile Controls
+   ========================================================================== */
+
+/* Shared View Container (applies safe-area insets on non-stage views) */
+.view {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+  padding-top: calc(var(--safe-top) + var(--space-6));
+  padding-right: calc(var(--safe-right) + var(--space-4));
+  padding-bottom: calc(var(--safe-bottom) + var(--space-8));
+  padding-left: calc(var(--safe-left) + var(--space-4));
+  animation: paperSettle var(--duration-base) var(--ease-snap) both;
+}
+
+@keyframes paperSettle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Shared Tactile Buttons (Flat Inks + Hard Offset Shadows)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: 0.85rem var(--space-5);
+  border-radius: var(--radius-sm);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-hard-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  transition:
+    transform var(--duration-fast) var(--ease-snap),
+    box-shadow var(--duration-fast) var(--ease-snap),
+    background-color var(--duration-fast) var(--ease-snap);
+}
+
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+
+.btn-primary {
+  background-color: var(--color-red);
+  color: var(--color-paper-cream);
+}
+
+.btn-secondary {
+  background-color: var(--color-paper-cream);
+  color: var(--color-ink);
+}
+
+.btn-ghost-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-xs);
+  color: var(--color-blue);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-style: solid;
+}
+
+.btn-ghost-link:active {
+  color: var(--color-red);
+  transform: translateY(1px);
+}
+
+@media (hover: hover) {
+  .btn-primary:hover {
+    background-color: var(--color-red-dark);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--color-paper-butter);
+  }
+
+  .btn-ghost-link:hover {
+    color: var(--color-ink);
+  }
+}
+
+/* ==========================================================================
+   1. Decluttered Picker View (Title + Pinned Paper Name Buttons Only)
+   ========================================================================== */
+
+.view-picker {
+  justify-content: center;
+}
+
+.picker-header {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.picker-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  display: inline-block;
+  padding: 0 0.25rem 0.15rem;
+  background-image: linear-gradient(
+    transparent 68%,
+    rgba(227, 180, 72, 0.55) 68%,
+    rgba(227, 180, 72, 0.55) 95%,
+    transparent 95%
+  );
+}
+
+.picker-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  padding: 0 var(--space-1);
+}
+
+/* Pinned Paper Name-Tags */
+.participant-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 58px;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-5);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-paper-cream);
+  border: var(--border-ink);
+  border-left: 8px solid var(--color-red);
+  box-shadow: var(--shadow-hard-md);
+  text-align: left;
+  transition:
+    transform var(--duration-fast) var(--ease-snap),
+    box-shadow var(--duration-fast) var(--ease-snap),
+    background-color var(--duration-fast) var(--ease-snap);
+}
+
+.picker-grid li:nth-child(1) .participant-btn {
+  transform: rotate(-0.8deg);
+  border-left-color: var(--color-red);
+  background-color: var(--color-paper-cream);
+}
+
+.picker-grid li:nth-child(2) .participant-btn {
+  transform: rotate(0.7deg);
+  border-left-color: var(--color-ochre);
+  background-color: var(--color-paper-butter);
+}
+
+.picker-grid li:nth-child(3) .participant-btn {
+  transform: rotate(-0.5deg);
+  border-left-color: var(--color-green);
+  background-color: var(--color-paper-sage);
+}
+
+.picker-grid li:nth-child(4) .participant-btn {
+  transform: rotate(0.8deg);
+  border-left-color: var(--color-blue);
+  background-color: var(--color-paper-cream);
+}
+
+.picker-grid li:nth-child(5) .participant-btn {
+  transform: rotate(-0.7deg);
+  border-left-color: var(--color-red);
+  background-color: var(--color-paper-kraft);
+}
+
+.picker-grid li:nth-child(6) .participant-btn {
+  transform: rotate(0.6deg);
+  border-left-color: var(--color-green);
+  background-color: var(--color-paper-cream);
+}
+
+.picker-grid li:nth-child(7) .participant-btn {
+  transform: rotate(-0.6deg);
+  border-left-color: var(--color-ochre);
+  background-color: var(--color-paper-butter);
+}
+
+.picker-grid li:nth-child(8) .participant-btn {
+  transform: rotate(0.5deg);
+  border-left-color: var(--color-blue);
+  background-color: var(--color-paper-sage);
+}
+
+.picker-grid li .participant-btn:active {
+  transform: rotate(0deg) translate(3px, 3px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+
+@media (hover: hover) {
+  .picker-grid li .participant-btn:hover {
+    transform: rotate(0deg) translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--color-ink);
+  }
+
+  .picker-grid li .participant-btn:active {
+    transform: rotate(0deg) translate(3px, 3px);
+    box-shadow: 0 0 0 var(--color-ink);
+  }
+}
+
+.participant-name {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.participant-chevron {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-paper-cream);
+  border: 1.5px solid var(--color-ink);
+  box-shadow: 2px 2px 0 var(--color-ink);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   2. Confirmation Modal (Warm Hatched Scrim + Taped Memo Card)
+   ========================================================================== */
+
+.modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--space-4);
+  padding-bottom: calc(var(--space-5) + var(--safe-bottom));
+  background-color: var(--color-scrim);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(244, 239, 228, 0.04) 0px,
+    rgba(244, 239, 228, 0.04) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+  animation: modalScrimIn var(--duration-fast) ease-out both;
+}
+
+@keyframes modalScrimIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-8) var(--space-5) var(--space-6);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-paper-cream);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-hard-lg);
+  transform: rotate(-0.6deg);
+  animation: modalCardDrop var(--duration-base) var(--ease-snap) both;
+}
+
+.modal-card::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 112px;
+  height: 28px;
+  transform: translateX(-50%) rotate(2deg);
+  background-color: var(--color-tape);
+  border-top: 1px solid var(--color-tape-edge);
+  border-bottom: 1px solid var(--color-tape-edge);
+  clip-path: polygon(
+    2% 0%,
+    98% 0%,
+    100% 22%,
+    97% 45%,
+    100% 72%,
+    98% 100%,
+    2% 100%,
+    0% 76%,
+    3% 50%,
+    0% 25%
+  );
+  pointer-events: none;
+}
+
+@keyframes modalCardDrop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-0.6deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-0.6deg);
+  }
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--color-ink);
+  margin-bottom: var(--space-2);
+}
+
+.modal-title:has(+ .modal-actions) {
+  margin-bottom: var(--space-5);
+}
+
+.modal-body {
+  color: var(--color-ink-muted);
+  font-size: var(--text-base);
+  margin-bottom: var(--space-6);
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ==========================================================================
+   3. Full-Viewport Theme Stage (100vw x 100dvh) + Floating Corner Controls
+   ========================================================================== */
+
+.view-stage {
+  position: relative;
+  width: 100vw;
+  max-width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+.stage-host {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  max-width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Compact Floating Corner Controls (Respect Safe-Area Insets) */
+.stage-floating-btn {
+  position: fixed;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-paper-cream);
+  border: var(--border-ink-thin);
+  box-shadow: 2px 2px 0 var(--color-ink);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition:
+    transform var(--duration-fast) var(--ease-snap),
+    box-shadow var(--duration-fast) var(--ease-snap),
+    background-color var(--duration-fast) var(--ease-snap);
+}
+
+.stage-floating-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+
+@media (hover: hover) {
+  .stage-floating-btn:hover {
+    background-color: var(--color-paper-butter);
+  }
+}
+
+.stage-floating-switch {
+  top: calc(var(--safe-top) + 10px);
+  left: calc(var(--safe-left) + 10px);
+}
+
+.stage-loading {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-paper-cream);
+  border: 1.5px dashed var(--color-ink);
+  color: var(--color-ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+/* Index-Card Placeholder (Retained for Remaining Placeholder Themes) */
+.theme-placeholder {
+  position: relative;
+  width: calc(100% - var(--space-8));
+  max-width: 440px;
+  padding: var(--space-8) var(--space-5) var(--space-6);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-paper-cream);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-hard-lg);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.theme-placeholder::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 104px;
+  height: 26px;
+  transform: translateX(-50%) rotate(-1.8deg);
+  background-color: var(--color-tape);
+  border-top: 1px solid var(--color-tape-edge);
+  border-bottom: 1px solid var(--color-tape-edge);
+  clip-path: polygon(
+    2% 0%,
+    98% 0%,
+    100% 25%,
+    97% 52%,
+    100% 78%,
+    98% 100%,
+    2% 100%,
+    0% 74%,
+    3% 48%,
+    0% 22%
+  );
+  pointer-events: none;
+}
+
+.theme-placeholder-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper-butter);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-hard-sm);
+  font-size: 1.9rem;
+}
+
+.theme-placeholder-badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-paper-kraft);
+  border: 1.5px dashed var(--color-ink);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.theme-placeholder-greeting {
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-green);
+}
+
+.theme-placeholder-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1.18;
+  color: var(--color-ink);
+}
+
+.theme-placeholder-teaser {
+  font-size: var(--text-base);
+  color: var(--color-ink-muted);
+  max-width: 34ch;
+}
+
+.theme-placeholder-cta {
+  margin-top: var(--space-2);
+  min-height: 56px;
+  font-size: var(--text-lg);
+}
+
+/* ==========================================================================
+   4. Ultra-Minimal Post-Reveal View (Printed Portrait + Name + 2 Actions)
+   ========================================================================== */
+
+.view-revealed {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-5);
+}
+
+.reveal-portrait {
+  width: min(68vw, 250px);
+  aspect-ratio: 1 / 1;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-xs);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+.reveal-portrait .portrait-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.reveal-target-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 9vw, 2.9rem);
+  font-weight: 900;
+  color: var(--color-red);
+  line-height: 1.08;
+  word-break: break-word;
+}
+
+.reveal-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 320px;
+}
+
+.reveal-action-btn {
+  flex: 1 1 0;
+  min-height: 48px;
+  padding: 0.65rem var(--space-4);
+  font-size: var(--text-sm);
+}
+
+/* ==========================================================================
+   5. Error State (Urgent Red-Stamped Torn Memo)
+   ========================================================================== */
+
+.error-card {
+  position: relative;
+  margin: auto 0;
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-paper-blush);
+  border: 2px dashed var(--color-red);
+  box-shadow: 5px 5px 0 var(--color-red);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.error-card::before {
+  content: "URGENT";
+  align-self: center;
+  padding: 0.15rem 0.6rem;
+  border: 2px solid var(--color-red);
+  border-radius: var(--radius-xs);
+  color: var(--color-red);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transform: rotate(-3deg);
+}
+
+.error-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.error-text {
+  color: var(--color-ink-muted);
+  font-size: var(--text-base);
+}
+
+/* ==========================================================================
+   Responsive Enhancements (Tablet / Desktop)
+   ========================================================================== */
+
+@media (min-width: 560px) {
+  .view:not(.view-stage) {
+    padding-top: calc(var(--safe-top) + var(--space-8));
+    padding-right: calc(var(--safe-right) + var(--space-6));
+    padding-bottom: calc(var(--safe-bottom) + var(--space-8));
+    padding-left: calc(var(--safe-left) + var(--space-6));
+  }
+
+  .picker-title {
+    font-size: var(--text-3xl);
+  }
+
+  .modal-root {
+    align-items: center;
+  }
+
+  .modal-actions {
+    flex-direction: row-reverse;
+  }
+}

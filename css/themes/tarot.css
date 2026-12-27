@@ -1,0 +1,635 @@
+/* ==========================================================================
+   Alwena's Theme: Full-Viewport Woodcut "Tarot de Marseille"
+   All selectors strictly scoped under `.theme-tarot`
+   ========================================================================== */
+
+.theme-tarot {
+  /* Scoped Marseille woodblock palette */
+  --tarot-bg: #241c18;
+  --tarot-shadow: #110c0a;
+  --tarot-parchment: #f4ebd6;
+  --tarot-parchment-edge: #e7d9b8;
+  --tarot-ink: #1f1a16;
+  --tarot-red: #c84332;
+  --tarot-ochre: #e3b448;
+  --tarot-cobalt: #2b4f8c;
+  --tarot-sage: #3e6a4f;
+
+  position: relative;
+  width: 100vw;
+  max-width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding-top: calc(var(--safe-top) + 52px);
+  padding-right: calc(var(--safe-right) + 14px);
+  padding-bottom: calc(var(--safe-bottom) + 20px);
+  padding-left: calc(var(--safe-left) + 14px);
+  background-color: var(--tarot-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ==========================================================================
+   3-Card Fan Spread Arena (`.tarot-spread`)
+   ========================================================================== */
+
+.theme-tarot .tarot-spread {
+  position: relative;
+  width: 100%;
+  max-width: 396px;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --tarot-card-w: clamp(186px, 53vw, 206px);
+  --tarot-fan-x: 84px;
+  --tarot-fan-scale: 0.62;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Transient Woodblock Sparkle Layer (Auto-Cleaned on Reveal & Cleanup) */
+.theme-tarot .theme-tarot__sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  overflow: visible;
+}
+
+.theme-tarot .theme-tarot__sparkle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  animation: tarotSparkleBurst var(--sp-dur, 980ms)
+    cubic-bezier(0.18, 0.86, 0.28, 1) var(--sp-delay, 0ms) both;
+}
+
+.theme-tarot .theme-tarot__sparkle--dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--sp-color, var(--tarot-ochre));
+  border: 1px solid var(--tarot-ink);
+}
+
+.theme-tarot .theme-tarot__sparkle--star {
+  width: 15px;
+  height: 15px;
+  color: var(--sp-color, var(--tarot-ochre));
+}
+
+.theme-tarot .theme-tarot__sparkle--star svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes tarotSparkleBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(0, 0) scale(0.35) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--sp-tx), var(--sp-ty))
+      scale(1.05) rotate(var(--sp-rot, 65deg));
+  }
+}
+
+/* ==========================================================================
+   Tall Marseille Card Button (Aspect Ratio 1 : 1.72, Crisp 1:1 Scale on Reveal)
+   ========================================================================== */
+
+.theme-tarot .theme-tarot__card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--tarot-card-w);
+  aspect-ratio: 1 / 1.72;
+  padding: 0;
+  border: none;
+  background: none;
+  perspective: 1100px;
+  -webkit-perspective: 1100px;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  transition:
+    transform 420ms cubic-bezier(0.22, 0.85, 0.26, 1),
+    opacity 320ms ease-out;
+}
+
+.theme-tarot .theme-tarot__card:focus-visible {
+  outline: 3px dashed var(--tarot-ochre);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+/* Balanced 3-Card Hand-Dealt Fan */
+.theme-tarot .theme-tarot__card--pos-0 {
+  z-index: 2;
+  transform: translate(-50%, -50%) translateX(calc(var(--tarot-fan-x) * -1))
+    translateY(10px) rotate(-8deg) scale(var(--tarot-fan-scale));
+}
+
+.theme-tarot .theme-tarot__card--pos-1 {
+  z-index: 3;
+  transform: translate(-50%, -50%) translateY(-6px) rotate(0deg)
+    scale(var(--tarot-fan-scale));
+}
+
+.theme-tarot .theme-tarot__card--pos-2 {
+  z-index: 2;
+  transform: translate(-50%, -50%) translateX(var(--tarot-fan-x))
+    translateY(10px) rotate(8deg) scale(var(--tarot-fan-scale));
+}
+
+/* Tactile Press Feel on Mobile Tap (While Spread Is Active) */
+.theme-tarot .theme-tarot__card--pos-0:not(:disabled):active {
+  transform: translate(-50%, -50%) translateX(calc(var(--tarot-fan-x) * -1))
+    translateY(13px) rotate(-6deg) scale(calc(var(--tarot-fan-scale) * 0.96));
+}
+
+.theme-tarot .theme-tarot__card--pos-1:not(:disabled):active {
+  transform: translate(-50%, -50%) translateY(-2px) rotate(0deg)
+    scale(calc(var(--tarot-fan-scale) * 0.96));
+}
+
+.theme-tarot .theme-tarot__card--pos-2:not(:disabled):active {
+  transform: translate(-50%, -50%) translateX(var(--tarot-fan-x))
+    translateY(13px) rotate(6deg) scale(calc(var(--tarot-fan-scale) * 0.96));
+}
+
+@media (hover: hover) {
+  .theme-tarot .theme-tarot__card--pos-0:not(:disabled):hover {
+    z-index: 5;
+    transform: translate(-50%, -50%) translateX(calc(var(--tarot-fan-x) * -1))
+      translateY(-2px) rotate(-6deg) scale(calc(var(--tarot-fan-scale) * 1.04));
+  }
+
+  .theme-tarot .theme-tarot__card--pos-1:not(:disabled):hover {
+    z-index: 5;
+    transform: translate(-50%, -50%) translateY(-16px) rotate(0deg)
+      scale(calc(var(--tarot-fan-scale) * 1.04));
+  }
+
+  .theme-tarot .theme-tarot__card--pos-2:not(:disabled):hover {
+    z-index: 5;
+    transform: translate(-50%, -50%) translateX(var(--tarot-fan-x))
+      translateY(-2px) rotate(6deg) scale(calc(var(--tarot-fan-scale) * 1.04));
+  }
+}
+
+/* Chosen Card Glides Smoothly to Dead-Center at Full Crisp 1:1 Scale */
+.theme-tarot .theme-tarot__card.is-chosen {
+  z-index: 10;
+  opacity: 1;
+  transform: translate(-50%, -50%) translateX(0) translateY(0) rotate(0deg)
+    scale(1);
+  cursor: default;
+}
+
+/* Unpicked Cards Fade & Slide Gracefully Away */
+.theme-tarot .theme-tarot__card--pos-0.is-dismissed {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) translateX(-145px) translateY(30px)
+    rotate(-18deg) scale(0.54);
+}
+
+.theme-tarot .theme-tarot__card--pos-1.is-dismissed {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) translateY(36px) rotate(0deg) scale(0.54);
+}
+
+.theme-tarot .theme-tarot__card--pos-2.is-dismissed {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) translateX(145px) translateY(30px)
+    rotate(18deg) scale(0.54);
+}
+
+.theme-tarot .theme-tarot__card.is-instant {
+  transition: none;
+}
+
+/* Inner 3D Flipper (Deliberate 0.95s Marseille Arcana Flip) */
+.theme-tarot .theme-tarot__flipper {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 950ms cubic-bezier(0.22, 0.82, 0.22, 1);
+  will-change: transform;
+}
+
+.theme-tarot .theme-tarot__flipper.is-instant {
+  transition: none;
+}
+
+.theme-tarot .theme-tarot__flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* Shared Card Face Base */
+.theme-tarot .theme-tarot__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 2px solid var(--tarot-ink);
+  box-shadow: 5px 6px 0 var(--tarot-shadow);
+  background-color: var(--tarot-parchment);
+  overflow: hidden;
+}
+
+/* Subtle Aged Parchment Edge Shading */
+.theme-tarot .theme-tarot__face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 18px rgba(138, 108, 62, 0.24);
+  z-index: 3;
+}
+
+/* ==========================================================================
+   Card Back — Authentic Woodblock Cobalt & Vermilion Diamond Lattice
+   ========================================================================== */
+
+.theme-tarot .theme-tarot__face--back {
+  padding: 6px;
+  transform: rotateY(0deg) translateZ(0.5px);
+}
+
+.theme-tarot .theme-tarot__back-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  border: 1.5px solid var(--tarot-ink);
+  background-color: var(--tarot-parchment);
+  background-image:
+    radial-gradient(circle at 8px 8px, var(--tarot-red) 1.6px, transparent 1.8px),
+    radial-gradient(circle at 0 0, var(--tarot-red) 1.6px, transparent 1.8px),
+    repeating-linear-gradient(
+      45deg,
+      rgba(43, 79, 140, 0.42) 0px,
+      rgba(43, 79, 140, 0.42) 1.5px,
+      transparent 1.5px,
+      transparent 11.3px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(43, 79, 140, 0.42) 0px,
+      rgba(43, 79, 140, 0.42) 1.5px,
+      transparent 1.5px,
+      transparent 11.3px
+    );
+  background-size: 16px 16px, 16px 16px, 16px 16px, 16px 16px;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-tarot .theme-tarot__back-frame::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(43, 79, 140, 0.65);
+  pointer-events: none;
+}
+
+.theme-tarot .theme-tarot__back-rosette {
+  position: relative;
+  z-index: 1;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--tarot-parchment);
+  border: 1.5px solid var(--tarot-ink);
+  box-shadow: 0 0 0 2px var(--tarot-parchment), 0 0 0 3.5px var(--tarot-cobalt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-tarot .theme-tarot__back-rosette svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+
+/* ==========================================================================
+   Card Front — Custom Marseille Major Arcana + Personal Portrait
+   ========================================================================== */
+
+.theme-tarot .theme-tarot__face--front {
+  padding: 6px;
+  transform: rotateY(180deg) translateZ(0.5px);
+  /* Strict anti-flash guarantee on mobile Safari until flip starts */
+  visibility: hidden;
+  display: flex;
+}
+
+.theme-tarot .theme-tarot__face--front.is-arming,
+.theme-tarot .theme-tarot__face--front.is-visible {
+  visibility: visible;
+}
+
+/* Double Woodcut Border Inner Sheet */
+.theme-tarot .theme-tarot__arcana-sheet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--tarot-ink);
+  border-radius: 2px;
+  background-color: var(--tarot-parchment);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Top Banner: Roman Numeral or Centered Woodblock Dot/Star (Nod to Le Mat) */
+.theme-tarot .theme-tarot__roman-bar {
+  flex: 0 0 auto;
+  min-height: 27px;
+  padding: 0.22rem 0.4rem 0.2rem;
+  border-bottom: 2px solid var(--tarot-ink);
+  background-color: var(--tarot-ochre);
+  color: var(--tarot-ink);
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-align: center;
+  line-height: 1.1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-tarot .theme-tarot__mat-mark {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+/* Center Woodcut Artwork Frame with Double #1f1a16 Borders & Marseille Corner Ticks */
+.theme-tarot .theme-tarot__artwork-box {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 7px;
+  background-color: var(--tarot-parchment);
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.theme-tarot .theme-tarot__portrait-woodcut {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  border: 2px solid var(--tarot-ink);
+  background-color: var(--tarot-parchment-edge);
+  display: flex;
+}
+
+/* Subtle Marseille Woodcut Corner Ticks Overlay */
+.theme-tarot .theme-tarot__corner-ticks {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.theme-tarot .tarot-portrait {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid var(--tarot-ink);
+  border-radius: 1px;
+  box-shadow: none;
+  background-color: var(--tarot-parchment);
+}
+
+.theme-tarot .tarot-portrait .portrait-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.theme-tarot .tarot-portrait .portrait-fallback::before {
+  inset: 5px;
+}
+
+.theme-tarot .tarot-portrait .portrait-fallback__initials {
+  font-size: clamp(2.1rem, 9.5vw, 2.85rem);
+}
+
+/* Name Band Directly Beneath Woodcut Portrait Frame */
+.theme-tarot .theme-tarot__reveal-band {
+  flex: 0 0 auto;
+  padding: 0.34rem 0.45rem 0.36rem;
+  border-top: 2px solid var(--tarot-ink);
+  border-bottom: 2px solid var(--tarot-ink);
+  background-color: #fffdf7;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-tarot .theme-tarot__target-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.16rem, 4.9vw, 1.42rem);
+  font-weight: 900;
+  line-height: 1.06;
+  color: var(--tarot-red);
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.theme-tarot .theme-tarot__target-name.is-long-name {
+  font-size: clamp(1rem, 4.2vw, 1.22rem);
+}
+
+/* Classic Marseille Bottom Scroll Banner (Single-Line Uppercase Serif) */
+.theme-tarot .theme-tarot__title-scroll {
+  flex: 0 0 auto;
+  padding: 0.28rem 0.32rem 0.3rem;
+  background-color: var(--tarot-parchment-edge);
+  color: var(--tarot-ink);
+  font-family: var(--font-display);
+  font-size: clamp(0.68rem, 2.75vw, 0.78rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.theme-tarot .theme-tarot__title-scroll.is-long-arcane {
+  font-size: clamp(0.56rem, 2.2vw, 0.66rem);
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   Minimal Footer Controls ("Passer" / "C'est noté !")
+   ========================================================================== */
+
+.theme-tarot .theme-tarot__footer {
+  width: 100%;
+  max-width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.theme-tarot .theme-tarot__skip-btn {
+  min-height: 44px;
+  padding: 0.25rem 0.6rem;
+  color: rgba(244, 235, 214, 0.84);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.theme-tarot .theme-tarot__skip-btn:active {
+  color: var(--tarot-ochre);
+}
+
+.theme-tarot .theme-tarot__skip-btn:focus-visible {
+  outline: 3px dashed var(--tarot-ochre);
+  outline-offset: 3px;
+}
+
+.theme-tarot .theme-tarot__confirm-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  box-shadow: 4px 4px 0 var(--tarot-shadow);
+  animation: tarotConfirmPop 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.theme-tarot .theme-tarot__confirm-btn:active {
+  box-shadow: 0 0 0 var(--tarot-shadow);
+}
+
+.theme-tarot .theme-tarot__confirm-btn:focus-visible {
+  outline: 3px dashed var(--tarot-ochre);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .theme-tarot .theme-tarot__skip-btn:hover {
+    color: var(--tarot-parchment);
+  }
+}
+
+@keyframes tarotConfirmPop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slight Fan Widening on Roomier Mobile / Tablet Screens */
+@media (min-width: 400px) {
+  .theme-tarot .tarot-spread {
+    --tarot-fan-x: 92px;
+  }
+}
+
+/* Generous Centered Fit for 360x640 Smartphones */
+@media (max-height: 670px) {
+  .theme-tarot {
+    gap: 0.9rem;
+  }
+
+  .theme-tarot .tarot-spread {
+    height: 318px;
+    --tarot-card-w: 176px;
+    --tarot-fan-x: 78px;
+    --tarot-fan-scale: 0.61;
+  }
+
+  .theme-tarot .theme-tarot__roman-bar {
+    min-height: 24px;
+    font-size: 0.86rem;
+  }
+
+  .theme-tarot .theme-tarot__artwork-box {
+    padding: 6px;
+  }
+}
+
+/* Reduced Motion Accessibility — Clean Fade, Zero 3D Flip / Glide / Sparkles */
+@media (prefers-reduced-motion: reduce) {
+  .theme-tarot .theme-tarot__card,
+  .theme-tarot .theme-tarot__flipper {
+    transition: none !important;
+  }
+
+  .theme-tarot .theme-tarot__sparkle,
+  .theme-tarot .theme-tarot__confirm-btn {
+    animation: none !important;
+  }
+
+  .theme-tarot .theme-tarot__flipper.is-flipped {
+    transform: none !important;
+  }
+
+  .theme-tarot .theme-tarot__face--front {
+    transform: none !important;
+    opacity: 0;
+    transition: opacity 180ms ease-out;
+  }
+
+  .theme-tarot .theme-tarot__flipper.is-flipped .theme-tarot__face--back {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .theme-tarot .theme-tarot__flipper.is-flipped .theme-tarot__face--front {
+    opacity: 1;
+    visibility: visible;
+  }
+}

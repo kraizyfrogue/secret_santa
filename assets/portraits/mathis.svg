@@ -1,0 +1,328 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+  
+  <rect x="0" y="0" width="240" height="300" fill="#f4ebd6" />
+
+  
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 120 124 L 114 26 L 126 26 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.3" />
+    <path d="M 120 124 L 146 32 L 158 38 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.3" />
+    <path d="M 120 124 L 178 46 L 188 55 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.3" />
+    <path d="M 120 124 L 204 72 L 210 84 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.3" />
+    <path d="M 120 124 L 218 106 L 218 119 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.3" />
+    <path d="M 120 124 L 215 142 L 210 155 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.3" />
+    <path d="M 120 124 L 198 178 L 188 188 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.3" />
+    <path d="M 120 124 L 82 38 L 94 32 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.3" />
+    <path d="M 120 124 L 52 55 L 62 46 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.3" />
+    <path d="M 120 124 L 30 84 L 36 72 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.3" />
+    <path d="M 120 124 L 22 119 L 22 106 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.3" />
+    <path d="M 120 124 L 30 155 L 25 142 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.3" />
+    <path d="M 120 124 L 52 188 L 42 178 Z" fill="#e3b448" stroke="#1f1a16" stroke-width="1.3" />
+
+    
+    <g fill="none" stroke="#e3b448" stroke-width="2">
+      <line x1="120" y1="124" x2="136" y2="30" />
+      <line x1="120" y1="124" x2="168" y2="40" />
+      <line x1="120" y1="124" x2="196" y2="62" />
+      <line x1="120" y1="124" x2="215" y2="95" />
+      <line x1="120" y1="124" x2="217" y2="132" />
+      <line x1="120" y1="124" x2="204" y2="168" />
+      <line x1="120" y1="124" x2="104" y2="30" />
+      <line x1="120" y1="124" x2="72" y2="40" />
+      <line x1="120" y1="124" x2="44" y2="62" />
+      <line x1="120" y1="124" x2="25" y2="95" />
+      <line x1="120" y1="124" x2="23" y2="132" />
+      <line x1="120" y1="124" x2="36" y2="168" />
+    </g>
+    <g fill="none" stroke="#1f1a16" stroke-width="1.1">
+      <line x1="120" y1="124" x2="136" y2="30" />
+      <line x1="120" y1="124" x2="168" y2="40" />
+      <line x1="120" y1="124" x2="196" y2="62" />
+      <line x1="120" y1="124" x2="215" y2="95" />
+      <line x1="120" y1="124" x2="217" y2="132" />
+      <line x1="120" y1="124" x2="204" y2="168" />
+      <line x1="120" y1="124" x2="104" y2="30" />
+      <line x1="120" y1="124" x2="72" y2="40" />
+      <line x1="120" y1="124" x2="44" y2="62" />
+      <line x1="120" y1="124" x2="25" y2="95" />
+      <line x1="120" y1="124" x2="23" y2="132" />
+      <line x1="120" y1="124" x2="36" y2="168" />
+    </g>
+
+    
+    <circle cx="120" cy="110" r="48" fill="#f4ebd6" stroke="none" />
+  </g>
+
+  
+  <g fill="none" stroke="#1f1a16" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 16 26 L 16 16 L 26 16" />
+    <path d="M 214 16 L 224 16 L 224 26" />
+  </g>
+  <g fill="#e3b448" stroke="#1f1a16" stroke-width="1.2">
+    <circle cx="22" cy="22" r="2" />
+    <circle cx="218" cy="22" r="2" />
+  </g>
+
+  
+  
+  
+
+  
+  <g id="eagle-wing-left" stroke="#1f1a16" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 96 122 L 58 138 C 51 140, 48 134, 53 128 L 88 112 Z" fill="#2b4f8c" stroke-width="2.4" />
+    <path d="M 96 115 L 44 127 C 37 128, 35 121, 41 116 L 86 104 Z" fill="#1f1a16" stroke-width="2.4" />
+    <path d="M 96 107 L 34 112 C 27 112, 26 104, 33 100 L 86 96 Z" fill="#2b4f8c" stroke-width="2.4" />
+    <path d="M 96 99 L 28 96 C 22 95, 22 87, 29 84 L 88 88 Z" fill="#1f1a16" stroke-width="2.4" />
+    <path d="M 98 92 L 26 78 C 21 76, 22 68, 30 68 L 92 81 Z" fill="#2b4f8c" stroke-width="2.4" />
+    <path d="M 102 88 C 80 72, 54 62, 28 60 C 23 60, 23 68, 30 71 L 96 86 Z" fill="#1f1a16" stroke-width="2.4" />
+
+    
+    <g fill="none" stroke="#f4ebd6" stroke-width="1.3">
+      <line x1="34" y1="65" x2="76" y2="78" />
+      <line x1="32" y1="73" x2="74" y2="84" />
+      <line x1="32" y1="90" x2="74" y2="93" />
+      <line x1="37" y1="106" x2="74" y2="103" />
+      <line x1="45" y1="121" x2="76" y2="112" />
+      <line x1="58" y1="133" x2="80" y2="121" />
+    </g>
+
+    
+    <path d="M 102 104 C 94 114, 82 117, 74 112 C 74 104, 82 98, 96 96 Z" fill="#e3b448" stroke-width="2.2" />
+    <path d="M 98 96 C 86 105, 72 106, 62 99 C 64 90, 74 86, 92 88 Z" fill="#2b4f8c" stroke-width="2.2" />
+    <path d="M 96 88 C 80 94, 64 93, 52 84 C 56 76, 70 74, 92 82 Z" fill="#e3b448" stroke-width="2.2" />
+
+    
+    <path d="M 106 88 C 90 74, 68 65, 44 64 C 48 74, 62 82, 82 88 C 90 91, 98 93, 106 94 Z" fill="#2b4f8c" stroke-width="2.4" />
+    <path d="M 52 70 C 68 74, 84 80, 98 89" fill="none" stroke="#e3b448" stroke-width="2.2" />
+    <g fill="none" stroke="#1f1a16" stroke-width="1.2">
+      <line x1="60" y1="67" x2="57" y2="75" />
+      <line x1="69" y1="69" x2="66" y2="78" />
+      <line x1="78" y1="73" x2="75" y2="82" />
+      <line x1="87" y1="77" x2="84" y2="86" />
+      <line x1="68" y1="90" x2="76" y2="96" />
+      <line x1="78" y1="101" x2="85" y2="108" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(240 0) scale(-1 1)">
+    <g stroke="#1f1a16" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 96 122 L 58 138 C 51 140, 48 134, 53 128 L 88 112 Z" fill="#2b4f8c" stroke-width="2.4" />
+      <path d="M 96 115 L 44 127 C 37 128, 35 121, 41 116 L 86 104 Z" fill="#1f1a16" stroke-width="2.4" />
+      <path d="M 96 107 L 34 112 C 27 112, 26 104, 33 100 L 86 96 Z" fill="#2b4f8c" stroke-width="2.4" />
+      <path d="M 96 99 L 28 96 C 22 95, 22 87, 29 84 L 88 88 Z" fill="#1f1a16" stroke-width="2.4" />
+      <path d="M 98 92 L 26 78 C 21 76, 22 68, 30 68 L 92 81 Z" fill="#2b4f8c" stroke-width="2.4" />
+      <path d="M 102 88 C 80 72, 54 62, 28 60 C 23 60, 23 68, 30 71 L 96 86 Z" fill="#1f1a16" stroke-width="2.4" />
+
+      <g fill="none" stroke="#f4ebd6" stroke-width="1.3">
+        <line x1="34" y1="65" x2="76" y2="78" />
+        <line x1="32" y1="73" x2="74" y2="84" />
+        <line x1="32" y1="90" x2="74" y2="93" />
+        <line x1="37" y1="106" x2="74" y2="103" />
+        <line x1="45" y1="121" x2="76" y2="112" />
+        <line x1="58" y1="133" x2="80" y2="121" />
+      </g>
+
+      <path d="M 102 104 C 94 114, 82 117, 74 112 C 74 104, 82 98, 96 96 Z" fill="#e3b448" stroke-width="2.2" />
+      <path d="M 98 96 C 86 105, 72 106, 62 99 C 64 90, 74 86, 92 88 Z" fill="#2b4f8c" stroke-width="2.2" />
+      <path d="M 96 88 C 80 94, 64 93, 52 84 C 56 76, 70 74, 92 82 Z" fill="#e3b448" stroke-width="2.2" />
+
+      <path d="M 106 88 C 90 74, 68 65, 44 64 C 48 74, 62 82, 82 88 C 90 91, 98 93, 106 94 Z" fill="#2b4f8c" stroke-width="2.4" />
+      <path d="M 52 70 C 68 74, 84 80, 98 89" fill="none" stroke="#e3b448" stroke-width="2.2" />
+      <g fill="none" stroke="#1f1a16" stroke-width="1.2">
+        <line x1="60" y1="67" x2="57" y2="75" />
+        <line x1="69" y1="69" x2="66" y2="78" />
+        <line x1="78" y1="73" x2="75" y2="82" />
+        <line x1="87" y1="77" x2="84" y2="86" />
+        <line x1="68" y1="90" x2="76" y2="96" />
+        <line x1="78" y1="101" x2="85" y2="108" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g stroke="#1f1a16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 110 138 L 97 166 C 99 172, 106 173, 111 167 L 116 140 Z" fill="#fffdf7" stroke-width="2.4" />
+    <path d="M 130 138 L 143 166 C 141 172, 134 173, 129 167 L 124 140 Z" fill="#fffdf7" stroke-width="2.4" />
+    <path d="M 114 139 L 106 171 C 110 176, 116 176, 119 169 L 120 140 Z" fill="#fffdf7" stroke-width="2.4" />
+    <path d="M 126 139 L 134 171 C 130 176, 124 176, 121 169 L 120 140 Z" fill="#fffdf7" stroke-width="2.4" />
+    <path d="M 116 140 L 115 174 C 118 179, 122 179, 125 174 L 124 140 Z" fill="#fffdf7" stroke-width="2.4" />
+    
+    <g fill="none" stroke="#1f1a16" stroke-width="1.2">
+      <line x1="104" y1="158" x2="108" y2="165" />
+      <line x1="112" y1="160" x2="114" y2="168" />
+      <line x1="120" y1="160" x2="120" y2="171" />
+      <line x1="128" y1="160" x2="126" y2="168" />
+      <line x1="136" y1="158" x2="132" y2="165" />
+    </g>
+  </g>
+
+  
+  <g stroke="#1f1a16" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 105 130 C 96 136, 90 145, 92 154 L 104 152 C 107 146, 110 140, 112 134 Z" fill="#2b4f8c" stroke-width="2.4" />
+    <path d="M 94 152 L 88 164 L 96 165 L 101 153 Z" fill="#e3b448" stroke-width="2.2" />
+    
+    <path d="M 88 162 C 80 164, 75 169, 73 175 C 78 173, 83 170, 88 168 Z" fill="#e3b448" stroke-width="2" />
+    <path d="M 92 164 C 87 169, 85 174, 86 179 C 90 176, 93 172, 95 167 Z" fill="#e3b448" stroke-width="2" />
+    <path d="M 95 163 C 98 168, 102 172, 106 175 C 105 170, 102 165, 98 161 Z" fill="#e3b448" stroke-width="2" />
+    <path d="M 73 175 L 70 179 L 76 175 Z" fill="#fffdf7" stroke-width="1.6" />
+    <path d="M 86 179 L 85 183 L 89 178 Z" fill="#fffdf7" stroke-width="1.6" />
+
+    
+    <path d="M 135 130 C 144 136, 150 145, 148 154 L 136 152 C 133 146, 130 140, 128 134 Z" fill="#2b4f8c" stroke-width="2.4" />
+    <path d="M 146 152 L 152 164 L 144 165 L 139 153 Z" fill="#e3b448" stroke-width="2.2" />
+    
+    <path d="M 152 162 C 160 164, 165 169, 167 175 C 162 173, 157 170, 152 168 Z" fill="#e3b448" stroke-width="2" />
+    <path d="M 148 164 C 153 169, 155 174, 154 179 C 150 176, 147 172, 145 167 Z" fill="#e3b448" stroke-width="2" />
+    <path d="M 145 163 C 142 168, 138 172, 134 175 C 135 170, 138 165, 142 161 Z" fill="#e3b448" stroke-width="2" />
+    <path d="M 167 175 L 170 179 L 164 175 Z" fill="#fffdf7" stroke-width="1.6" />
+    <path d="M 154 179 L 155 183 L 151 178 Z" fill="#fffdf7" stroke-width="1.6" />
+  </g>
+
+  
+  <g stroke="#1f1a16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 103 86 C 97 104, 100 128, 112 143 C 117 147, 123 147, 128 143 C 140 128, 143 104, 137 86 Z" fill="#1f1a16" stroke-width="2.4" />
+    
+    <path d="M 107 95 C 104 110, 107 128, 120 139 C 133 128, 136 110, 133 95 Z" fill="#2b4f8c" stroke-width="2" />
+    
+    <g fill="none" stroke="#1f1a16" stroke-width="1.6">
+      <path d="M 108 104 Q 114 109 120 104 Q 126 109 132 104" />
+      <path d="M 108 113 Q 114 118 120 113 Q 126 118 132 113" />
+      <path d="M 110 122 Q 115 127 120 122 Q 125 127 130 122" />
+      <path d="M 113 130 Q 120 135 127 130" />
+    </g>
+    
+    <g fill="none" stroke="#f4ebd6" stroke-width="1.2">
+      <line x1="114" y1="101" x2="114" y2="105" />
+      <line x1="126" y1="101" x2="126" y2="105" />
+      <line x1="120" y1="109" x2="120" y2="114" />
+      <line x1="115" y1="118" x2="115" y2="122" />
+      <line x1="125" y1="118" x2="125" y2="122" />
+      <line x1="120" y1="127" x2="120" y2="131" />
+    </g>
+  </g>
+
+  
+  <g stroke="#1f1a16" stroke-linecap="round" stroke-linejoin="round">
+    
+    
+    <path d="M 104 66 L 94 68 C 94 72, 99 73, 105 71 Z" fill="#e3b448" stroke-width="2.2" />
+    <path d="M 97 68 L 91 69 L 95 66" fill="none" stroke="#c84332" stroke-width="1.8" />
+    
+    <path d="M 106 54 C 95 53, 86 58, 86 68 C 86 71, 88 73, 90 72 C 91 66, 97 65, 106 66 Z" fill="#e3b448" stroke-width="2.4" />
+    
+    <path d="M 102 55 C 101 59, 101 62, 103 65" fill="none" stroke="#1f1a16" stroke-width="1.5" />
+    <circle cx="96.5" cy="59.5" r="1.3" fill="#1f1a16" stroke="none" />
+
+    
+    <path d="M 104 54 C 107 46, 117 42, 127 46 C 134 50, 137 59, 136 69 L 140 88 L 132 84 L 128 95 L 120 87 L 112 95 L 108 84 L 100 88 L 105 71 C 103 66, 103 59, 104 54 Z" fill="#fffdf7" stroke-width="2.4" />
+
+    
+    <g fill="none" stroke="#1f1a16" stroke-width="1.2">
+      <line x1="127" y1="54" x2="133" y2="57" />
+      <line x1="127" y1="60" x2="134" y2="63" />
+      <line x1="126" y1="66" x2="134" y2="70" />
+      <line x1="124" y1="73" x2="132" y2="77" />
+      <line x1="115" y1="78" x2="114" y2="85" />
+      <line x1="123" y1="78" x2="124" y2="85" />
+    </g>
+
+    
+    <circle cx="114" cy="57.5" r="4.2" fill="#e3b448" stroke-width="1.8" />
+    <circle cx="113.2" cy="57.5" r="2.1" fill="#1f1a16" stroke="none" />
+    <circle cx="112.5" cy="56.5" r="0.9" fill="#fffdf7" stroke="none" />
+    
+    <path d="M 106 53.5 L 118 55 L 122 52.5" fill="none" stroke="#1f1a16" stroke-width="2.4" />
+  </g>
+
+  
+  
+  
+  <g transform="rotate(-5 124 214)" stroke="#1f1a16" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 186 194 C 187 187, 193 186, 195 194 Z" fill="#1f1a16" stroke-width="2" />
+
+    
+    <path d="M 134 203 L 182 203 L 182 210 L 134 210 Z" fill="#1f1a16" stroke-width="2.2" />
+    <rect x="180" y="204.2" width="5.5" height="4.8" rx="1" fill="#e3b448" stroke-width="1.8" />
+    <line x1="138" y1="206.5" x2="177" y2="206.5" fill="none" stroke="#f4ebd6" stroke-width="1.2" />
+
+    
+    <path d="M 132 193 L 198 193 L 198 204 L 132 204 Z" fill="#2b4f8c" stroke-width="2.4" />
+    
+    <line x1="194" y1="193" x2="194" y2="204" fill="none" stroke="#1f1a16" stroke-width="1.8" />
+    <line x1="136" y1="196.2" x2="191" y2="196.2" fill="none" stroke="#fffdf7" stroke-width="2" />
+    
+    <g fill="none" stroke="#1f1a16" stroke-width="1.2">
+      <line x1="142" y1="200" x2="142" y2="203.5" />
+      <line x1="150" y1="200" x2="150" y2="203.5" />
+      <line x1="158" y1="200" x2="158" y2="203.5" />
+      <line x1="166" y1="200" x2="166" y2="203.5" />
+      <line x1="174" y1="200" x2="174" y2="203.5" />
+      <line x1="182" y1="200" x2="182" y2="203.5" />
+    </g>
+
+    
+    <path d="M 88 196 C 85 188, 79 184, 73 186 C 72 189, 76 192, 79 194 L 80 202 L 90 202 Z" fill="#e3b448" stroke-width="2.4" />
+    <line x1="76" y1="187" x2="80" y2="190" fill="none" stroke="#1f1a16" stroke-width="1.4" />
+
+    
+    <path d="M 93 216 L 119 216 C 120 227, 112 232, 102 232 C 94 232, 90 227, 91 218 Z" fill="none" stroke="#e3b448" stroke-width="4.4" />
+    <path d="M 93 216 L 119 216 C 120 227, 112 232, 102 232 C 94 232, 90 227, 91 218 Z" fill="none" stroke="#1f1a16" stroke-width="2.2" />
+    <path d="M 108 217 C 108 223, 105 227, 101 228" fill="none" stroke="#1f1a16" stroke-width="2.6" />
+
+    
+    <path d="M 85 196 C 91 191, 101 190, 134 191 L 134 218 L 93 218 C 89 218, 86 214, 83 209 Z" fill="#2b4f8c" stroke-width="2.4" />
+    
+    <line x1="96" y1="193.5" x2="131" y2="193.5" fill="none" stroke="#fffdf7" stroke-width="1.6" />
+    <circle cx="96" cy="211" r="2.2" fill="#e3b448" stroke-width="1.4" />
+    <circle cx="103" cy="213" r="1.8" fill="#e3b448" stroke-width="1.3" />
+
+    
+    <rect x="103" y="194" width="28" height="22" rx="3.5" fill="#2b4f8c" stroke-width="2.4" />
+    
+    <rect x="107" y="197.5" width="20" height="3.2" rx="1.4" fill="#1f1a16" stroke-width="1.2" />
+    <rect x="107" y="203.4" width="20" height="3.4" rx="1.5" fill="#1f1a16" stroke-width="1.2" />
+    <rect x="107" y="209.5" width="20" height="3.2" rx="1.4" fill="#1f1a16" stroke-width="1.2" />
+    <line x1="106" y1="195.8" x2="128" y2="195.8" fill="none" stroke="#fffdf7" stroke-width="1.5" />
+    <line x1="106" y1="201.9" x2="128" y2="201.9" fill="none" stroke="#e3b448" stroke-width="1.3" />
+
+    
+    
+    <path d="M 88 202 C 74 212, 63 228, 59 246 L 82 251 C 85 236, 90 225, 97 216 Z" fill="#e3b448" stroke-width="2.4" />
+    
+    <path d="M 87 206 C 76 215, 67 229, 64 244 L 79 247 C 82 234, 87 224, 94 216 Z" fill="#fffdf7" stroke-width="2.2" />
+    
+    <path d="M 78 221 L 83 229 L 76 238 L 71 230 Z" fill="#c84332" stroke-width="1.8" />
+    <circle cx="77" cy="229.5" r="2.2" fill="#e3b448" stroke-width="1.3" />
+    
+    <line x1="75" y1="216" x2="86" y2="219" fill="none" stroke="#c84332" stroke-width="2.2" />
+    <line x1="66" y1="239" x2="78" y2="242" fill="none" stroke="#c84332" stroke-width="2.2" />
+    
+    <g fill="none" stroke="#1f1a16" stroke-width="1.2">
+      <line x1="70" y1="226" x2="73" y2="227" />
+      <line x1="68" y1="231" x2="71" y2="232" />
+      <line x1="67" y1="236" x2="70" y2="237" />
+      <line x1="81" y1="235" x2="84" y2="236" />
+      <line x1="83" y1="224" x2="86" y2="225" />
+    </g>
+    
+    <path d="M 59 245 L 82 250 L 81 254 C 73 255, 64 253, 58 249 Z" fill="#e3b448" stroke-width="2.2" />
+  </g>
+
+  
+  <g stroke="#1f1a16" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    
+    <g transform="translate(36 250)">
+      <path d="M 0 -11 L 2.8 -3.4 L 10.5 -3.4 L 4.3 1.4 L 6.6 9 L 0 4.4 L -6.6 9 L -4.3 1.4 L -10.5 -3.4 L -2.8 -3.4 Z" fill="#c84332" />
+      <circle cx="0" cy="0.4" r="2.1" fill="#e3b448" stroke-width="1.1" />
+    </g>
+    
+    <g transform="translate(204 250)">
+      <path d="M 0 -11 L 2.8 -3.4 L 10.5 -3.4 L 4.3 1.4 L 6.6 9 L 0 4.4 L -6.6 9 L -4.3 1.4 L -10.5 -3.4 L -2.8 -3.4 Z" fill="#c84332" />
+      <circle cx="0" cy="0.4" r="2.1" fill="#e3b448" stroke-width="1.1" />
+    </g>
+  </g>
+</svg>

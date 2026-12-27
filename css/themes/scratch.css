@@ -1,0 +1,424 @@
+/* ==========================================================================
+   Eva's Theme: Vintage French Astrology Scratch Card ("Cancer")
+   All selectors strictly scoped under `.theme-scratch`
+   ========================================================================== */
+
+.theme-scratch {
+  /* Scoped flat vintage astrology print palette */
+  --astro-indigo: #162033;
+  --astro-indigo-deep: #0b111d;
+  --astro-cream: #f4ebd6;
+  --astro-ivory: #fbf6e9;
+  --astro-silver: #bcc4d2;
+  --astro-silver-mid: #aeb7c7;
+  --astro-ochre: #d9b56c;
+  --astro-ochre-muted: rgba(217, 181, 108, 0.42);
+
+  position: relative;
+  width: 100vw;
+  max-width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding-top: calc(var(--safe-top) + 54px);
+  padding-right: calc(var(--safe-right) + 16px);
+  padding-bottom: calc(var(--safe-bottom) + 20px);
+  padding-left: calc(var(--safe-left) + 16px);
+  background-color: var(--astro-indigo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Subtle Matte Vintage Almanac Paper Grain on Midnight Indigo Backdrop */
+.theme-scratch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.065;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Full-Viewport Particle Canvas (Silver Foil Crumbs + Flat Paper Confetti) */
+.theme-scratch .theme-scratch__fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Vintage Engraved French Astrology Scratch Plate
+   ========================================================================== */
+
+.theme-scratch .theme-scratch__ticket {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 372px;
+  padding: 10px;
+  background-color: var(--astro-cream);
+  border: 2px solid var(--astro-indigo-deep);
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--astro-indigo-deep);
+  transform: rotate(-0.5deg);
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.theme-scratch .theme-scratch__ticket.is-completed {
+  transform: rotate(0deg);
+}
+
+/* Inner Double Engraved Almanac Frame */
+.theme-scratch .theme-scratch__plate {
+  position: relative;
+  width: 100%;
+  padding: 0.85rem 0.9rem 0.78rem;
+  border: 1.5px solid var(--astro-indigo);
+  border-radius: 2px;
+  background-color: var(--astro-ivory);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.72rem;
+}
+
+/* Secondary Fine Ochre Hairline Border */
+.theme-scratch .theme-scratch__plate::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--astro-ochre);
+  pointer-events: none;
+}
+
+/* Top Astrological Ornament Row: Moon Phases + Inked Crab Emblem */
+.theme-scratch .theme-scratch__astro-top {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0 0.15rem;
+}
+
+.theme-scratch .theme-scratch__moons-svg {
+  width: 68px;
+  height: 22px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.theme-scratch .theme-scratch__crab-medallion {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.theme-scratch .theme-scratch__crab-svg {
+  width: 62px;
+  height: 46px;
+  display: block;
+}
+
+/* ==========================================================================
+   Scratch Reveal Window (Strict Isolated Stacking: Reveal z=1 < Canvas z=3)
+   ========================================================================== */
+
+.theme-scratch .theme-scratch__window {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  width: 100%;
+  height: 176px;
+  border-radius: 3px;
+  border: 2px solid var(--astro-indigo);
+  background-color: var(--astro-silver);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.theme-scratch .theme-scratch__window.is-foil-ready {
+  background-color: var(--astro-cream);
+}
+
+/* Underneath the Foil: Locked in Its Own Stacking Context at z-index: 1 */
+.theme-scratch .theme-scratch__reveal-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.25rem;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.theme-scratch .theme-scratch__window.is-foil-ready .theme-scratch__reveal-layer {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Crisp Engraved Astrological Star Border Frame */
+.theme-scratch .theme-scratch__reveal-border-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.theme-scratch .theme-scratch__target-name {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 8.5vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1.08;
+  color: var(--astro-indigo);
+  text-align: center;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+/* Interactive Opaque Brushed Moonlight-Silver Foil Canvas (Strictly z-index: 3) */
+.theme-scratch .theme-scratch__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  opacity: 1;
+  transition: opacity 360ms ease-out;
+}
+
+.theme-scratch .theme-scratch__canvas.is-cleared {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Bottom Card Ornament: Cancer Constellation + Ultra-Minimal % + Glyph ♋
+   ========================================================================== */
+
+.theme-scratch .theme-scratch__astro-bottom {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.05rem 0.1rem 0;
+}
+
+.theme-scratch .theme-scratch__constellation-svg {
+  width: 66px;
+  height: 36px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.theme-scratch .theme-scratch__meter {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.theme-scratch .theme-scratch__meter-text {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--astro-indigo);
+  line-height: 1;
+}
+
+.theme-scratch .theme-scratch__meter-track {
+  width: 100%;
+  max-width: 120px;
+  height: 7px;
+  border: 1.5px solid var(--astro-indigo);
+  border-radius: 2px;
+  background-color: var(--astro-cream);
+  overflow: hidden;
+}
+
+.theme-scratch .theme-scratch__meter-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--astro-ochre);
+  border-right: 1px solid var(--astro-indigo);
+  transition: width 120ms ease-out, background-color 220ms ease-out;
+}
+
+.theme-scratch .theme-scratch__meter-fill.is-complete {
+  background-color: var(--astro-indigo);
+  border-right: none;
+}
+
+.theme-scratch .theme-scratch__glyph-box {
+  width: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.theme-scratch .theme-scratch__glyph-svg {
+  width: 34px;
+  height: 26px;
+  display: block;
+}
+
+/* ==========================================================================
+   Footer Controls: Discreet Fallback Link & Tactile "C'est noté !" CTA
+   ========================================================================== */
+
+.theme-scratch .theme-scratch__footer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.theme-scratch .theme-scratch__fallback-btn {
+  min-height: 44px;
+  padding: 0.3rem 0.55rem;
+  color: var(--astro-silver);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.theme-scratch .theme-scratch__fallback-btn:active {
+  color: var(--astro-ochre);
+}
+
+.theme-scratch .theme-scratch__fallback-btn:focus-visible {
+  outline: 3px dashed var(--astro-ochre);
+  outline-offset: 3px;
+}
+
+.theme-scratch .theme-scratch__confirm-btn {
+  width: 100%;
+  min-height: 52px;
+  background-color: var(--astro-ochre);
+  color: var(--astro-indigo);
+  border: 2px solid var(--astro-indigo-deep);
+  box-shadow: 4px 4px 0 var(--astro-indigo-deep);
+  font-size: 1.02rem;
+  animation: scratchBtnPop 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.theme-scratch .theme-scratch__confirm-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--astro-indigo-deep);
+}
+
+.theme-scratch .theme-scratch__confirm-btn:focus-visible {
+  outline: 3px dashed var(--astro-cream);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .theme-scratch .theme-scratch__confirm-btn:hover {
+    background-color: #e4c37d;
+  }
+
+  .theme-scratch .theme-scratch__fallback-btn:hover {
+    color: var(--astro-cream);
+  }
+}
+
+@keyframes scratchBtnPop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Generous Centered Fit for 360x640 Smartphones */
+@media (max-height: 670px) {
+  .theme-scratch {
+    gap: 0.85rem;
+  }
+
+  .theme-scratch .theme-scratch__ticket {
+    padding: 8px;
+  }
+
+  .theme-scratch .theme-scratch__plate {
+    padding: 0.7rem 0.78rem 0.65rem;
+    gap: 0.56rem;
+  }
+
+  .theme-scratch .theme-scratch__window {
+    height: 158px;
+  }
+
+  .theme-scratch .theme-scratch__crab-medallion {
+    width: 56px;
+    height: 42px;
+  }
+
+  .theme-scratch .theme-scratch__crab-svg {
+    width: 54px;
+    height: 40px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .theme-scratch .theme-scratch__confirm-btn {
+    animation: none;
+  }
+
+  .theme-scratch .theme-scratch__canvas {
+    transition: none;
+  }
+
+  .theme-scratch .theme-scratch__ticket {
+    transition: none;
+  }
+}
