@@ -37,7 +37,7 @@ const FAKE_ODDS_POOL = Object.freeze([
 ]);
 
 const COMMENTARY_BEATS = Object.freeze([
-  Object.freeze({ atMs: 420, text: "12' — Ta copine tente le contre-pied…" }),
+  Object.freeze({ atMs: 420, text: "12' — Brendan Chardonnet tente le contre-pied…" }),
   Object.freeze({ atMs: 1420, text: "58' — Occasion franche dans la surface !" }),
   Object.freeze({ atMs: 2260, text: "89' — Check VAR en cours…" }),
 ]);
@@ -843,7 +843,7 @@ export function renderTheme(container, { giver, target, participants, onReveal }
 
       const hitSub = document.createElement('p');
       hitSub.className = 'fb-hit-sub';
-      hitSub.textContent = '+1 pt vs ta copine';
+      hitSub.textContent = '+1000 balles de budget';
 
       verdictTop.append(hitStamp, hitSub);
     } else {
