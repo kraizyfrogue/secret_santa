@@ -5,7 +5,7 @@
 
 export const IS_MOCK_DATA = false;
 
-const ENCODED_ASSIGNMENTS = 'eyJtYXRoaXMiOiJldmEiLCJtYXJpb24iOiJtYXRoaXMiLCJldmEiOiJtYXJ0aW4tYSIsIm1hcnRpbi1zIjoiZnJlZGVyaWNrIiwiYWx3ZW5hIjoibWFyaW9uIiwiZnJlZGVyaWNrIjoiYWx3ZW5hIiwibWFydGluLWEiOiJtYXJ0aW4tcyJ9';
+const ENCODED_ASSIGNMENTS = 'eyJtYXRoaXMiOiJsb2ljIiwibWFyaW9uIjoibWFydGluLXMiLCJldmEiOiJhbHdlbmEiLCJtYXJ0aW4tcyI6Im1hdGhpcyIsImFsd2VuYSI6Im1hcmlvbiIsImZyZWRlcmljayI6ImV2YSIsIm1hcnRpbi1hIjoiZnJlZGVyaWNrIiwibG9pYyI6Im1hcnRpbi1hIn0=';
 
 /**
  * Décode la table des attributions depuis Base64 (UTF-8) de manière défensive.
