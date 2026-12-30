@@ -45,35 +45,35 @@ const RARITY_META = Object.freeze({
 const FILLER_CARDS = Object.freeze([
   Object.freeze({
     rarity: 'c',
-    title: 'Tupperware orphelin',
-    desc: 'boîte plastique dont le couvercle reste introuvable depuis 2019',
-    atk: '1\u202f420',
-    def: '2\u202f080',
-    artKey: 'tupperware',
+    title: 'Championnats de France de natation en eau libre 2016',
+    desc: 'compétition française de nage en eau libre disputée en 2016',
+    atk: '1\u202f640',
+    def: '2\u202f180',
+    artKey: 'openwater',
   }),
   Object.freeze({
     rarity: 'pc',
-    title: 'Chaussette solitaire',
-    desc: "artefact textile porté disparu au sortir d'un cycle à 40 °C",
-    atk: '2\u202f740',
-    def: '4\u202f190',
-    artKey: 'sock',
+    title: 'David Popovici',
+    desc: 'nageur roumain spécialiste de la nage libre',
+    atk: '3\u202f420',
+    def: '4\u202f080',
+    artKey: 'freestyle',
   }),
   Object.freeze({
     rarity: 'sr',
-    title: 'Rouleau de scotch',
-    desc: 'système de blindage utilisé pour sécuriser les paquets cadeaux',
-    atk: '5\u202f610',
-    def: '6\u202f340',
-    artKey: 'tape',
+    title: 'Mano Negra',
+    desc: 'groupe de rock alternatif français mêlant punk, ska et rythmes latins',
+    atk: '5\u202f980',
+    def: '6\u202f410',
+    artKey: 'manonegra',
   }),
   Object.freeze({
     rarity: 'ur',
-    title: 'Bilan du 16 janvier',
-    desc: 'article collaboratif susceptible de générer des dossiers durables',
-    atk: '7\u202f840',
-    def: '7\u202f520',
-    artKey: 'encyclopedia',
+    title: 'Karmine Corp',
+    desc: "club français d'esport présent sur plusieurs scènes compétitives",
+    atk: '8\u202f350',
+    def: '7\u202f890',
+    artKey: 'esports',
   }),
 ]);
 
@@ -266,7 +266,7 @@ function createWaveBackdropSvg(rarityKey) {
 
 /**
  * Creates flat editorial inline SVG artwork for the 4 filler WikiMasters cards.
- * @param {'tupperware' | 'sock' | 'tape' | 'encyclopedia'} artKey
+ * @param {'openwater' | 'freestyle' | 'manonegra' | 'esports'} artKey
  * @returns {SVGSVGElement}
  */
 function createCardArtworkSvg(artKey) {
@@ -276,249 +276,648 @@ function createCardArtworkSvg(artKey) {
     'aria-hidden': 'true',
   });
 
-  if (artKey === 'tupperware') {
+  // Card 1 (C — Mint): Open-water swimming waves, buoy, swim cap/goggles & distance flags
+  if (artKey === 'openwater') {
     svg.append(
-      createSvgEl('rect', { x: 0, y: 126, width: 240, height: 54, fill: '#bfe8d0' }),
-      createSvgEl('line', { x1: 0, y1: 126, x2: 240, y2: 126, stroke: '#1f1a16', 'stroke-width': 2 }),
-      createSvgEl('ellipse', { cx: 120, cy: 146, rx: 56, ry: 9, fill: 'rgba(31, 26, 22, 0.14)' }),
-      createSvgEl('rect', {
-        x: 72,
-        y: 26,
-        width: 96,
-        height: 22,
-        rx: 6,
-        fill: 'rgba(255, 253, 247, 0.72)',
-        stroke: '#1f1a16',
-        'stroke-width': 1.8,
-        'stroke-dasharray': '5 4',
-      }),
+      // Subtle distance flag banner strung across upper horizon
       createSvgEl('path', {
-        d: 'M64 82 L176 82 L166 142 C165 146 161 148 156 148 L84 148 C79 148 75 146 74 142 Z',
-        fill: '#fffdf7',
+        d: 'M62 28 Q144 46 226 24',
+        fill: 'none',
         stroke: '#1f1a16',
-        'stroke-width': 2.4,
+        'stroke-width': 1.6,
+      }),
+      createSvgEl('polygon', {
+        points: '88,34 102,36 93,49',
+        fill: '#e3b448',
+        stroke: '#1f1a16',
+        'stroke-width': 1.5,
         'stroke-linejoin': 'round',
       }),
+      createSvgEl('polygon', {
+        points: '122,38 136,38 129,52',
+        fill: '#c84332',
+        stroke: '#1f1a16',
+        'stroke-width': 1.5,
+        'stroke-linejoin': 'round',
+      }),
+      createSvgEl('polygon', {
+        points: '156,37 170,35 165,49',
+        fill: '#fffdf7',
+        stroke: '#1f1a16',
+        'stroke-width': 1.5,
+        'stroke-linejoin': 'round',
+      }),
+      createSvgEl('polygon', {
+        points: '190,32 204,29 199,43',
+        fill: '#e3b448',
+        stroke: '#1f1a16',
+        'stroke-width': 1.5,
+        'stroke-linejoin': 'round',
+      }),
+      // Distant buoy marker on left horizon
+      createSvgEl('path', {
+        d: 'M48 92 L55 70 L62 92 Z',
+        fill: '#e3b448',
+        stroke: '#1f1a16',
+        'stroke-width': 1.8,
+        'stroke-linejoin': 'round',
+      }),
+      // Back open-water wave swell
+      createSvgEl('path', {
+        d: 'M0 98 C28 84 54 84 82 96 C110 108 138 82 168 94 C194 104 218 86 240 94 L240 180 L0 180 Z',
+        fill: '#7ec89e',
+        stroke: '#1f1a16',
+        'stroke-width': 2.2,
+      }),
+      // Swimmer reaching arm + swim cap & goggles
+      createSvgEl('path', {
+        d: 'M52 108 C64 95 78 90 92 94 L87 104 C76 102 68 106 60 114 Z',
+        fill: '#fffdf7',
+        stroke: '#1f1a16',
+        'stroke-width': 2.1,
+        'stroke-linejoin': 'round',
+      }),
+      // Bright swim cap
+      createSvgEl('path', {
+        d: 'M86 112 C86 92 102 82 117 85 C130 88 136 100 132 114 Z',
+        fill: '#c84332',
+        stroke: '#1f1a16',
+        'stroke-width': 2.2,
+        'stroke-linejoin': 'round',
+      }),
+      createSvgEl('path', {
+        d: 'M98 88 C108 86 118 89 124 96',
+        fill: 'none',
+        stroke: '#fffdf7',
+        'stroke-width': 2.2,
+        'stroke-linecap': 'round',
+      }),
+      // Goggles strap & twin lenses
+      createSvgEl('line', {
+        x1: 87,
+        y1: 103,
+        x2: 132,
+        y2: 105,
+        stroke: '#1f1a16',
+        'stroke-width': 2.2,
+      }),
       createSvgEl('rect', {
-        x: 58,
-        y: 74,
-        width: 124,
-        height: 12,
+        x: 97,
+        y: 97,
+        width: 14,
+        height: 11,
         rx: 4,
+        fill: '#9ec6e8',
+        stroke: '#1f1a16',
+        'stroke-width': 2,
+      }),
+      createSvgEl('rect', {
+        x: 115,
+        y: 98,
+        width: 13,
+        height: 11,
+        rx: 4,
+        fill: '#9ec6e8',
+        stroke: '#1f1a16',
+        'stroke-width': 2,
+      }),
+      // Tether line from swimmer to bright open-water safety buoy
+      createSvgEl('path', {
+        d: 'M131 112 Q150 118 164 108',
+        fill: 'none',
+        stroke: '#1f1a16',
+        'stroke-width': 1.6,
+        'stroke-dasharray': '3 3',
+      }),
+      // Bright orange/yellow towed swimmer buoy
+      createSvgEl('ellipse', {
+        cx: 184,
+        cy: 96,
+        rx: 23,
+        ry: 16,
+        transform: 'rotate(-10 184 96)',
+        fill: '#f08c2e',
+        stroke: '#1f1a16',
+        'stroke-width': 2.3,
+      }),
+      createSvgEl('path', {
+        d: 'M169 86 C178 82 190 82 198 86 L194 104 C185 107 174 106 167 101 Z',
+        fill: '#f4c842',
+        stroke: '#1f1a16',
+        'stroke-width': 1.7,
+      }),
+      createSvgEl('line', {
+        x1: 174,
+        y1: 93,
+        x2: 193,
+        y2: 91,
+        stroke: '#fffdf7',
+        'stroke-width': 2.4,
+        'stroke-linecap': 'round',
+      }),
+      // Mid curling cobalt wave band
+      createSvgEl('path', {
+        d: 'M0 124 C22 110 44 110 62 122 C76 112 96 110 114 122 C132 110 156 110 174 122 C192 110 218 110 240 124 L240 180 L0 180 Z',
+        fill: '#2b4f8c',
+        stroke: '#1f1a16',
+        'stroke-width': 2.3,
+      }),
+      // Cream wave curl highlights
+      createSvgEl('path', {
+        d: 'M18 122 C30 115 44 116 54 123 M82 122 C94 115 106 116 116 123 M142 122 C154 115 166 116 176 123 M198 122 C210 115 222 116 232 123',
+        fill: 'none',
+        stroke: '#fffdf7',
+        'stroke-width': 2.2,
+        'stroke-linecap': 'round',
+      }),
+      // Foreground curling mint-teal wave crest
+      createSvgEl('path', {
+        d: 'M0 150 C28 136 56 138 80 150 C104 136 136 138 160 150 C184 136 214 138 240 150 L240 180 L0 180 Z',
         fill: '#a5e0be',
         stroke: '#1f1a16',
         'stroke-width': 2.2,
       }),
-      createSvgEl('circle', { cx: 103, cy: 112, r: 3.2, fill: '#1f1a16' }),
-      createSvgEl('circle', { cx: 137, cy: 112, r: 3.2, fill: '#1f1a16' }),
       createSvgEl('path', {
-        d: 'M112 126 Q120 120 128 126',
+        d: 'M26 164 L64 164 M106 164 L148 164 M182 164 L216 164',
         fill: 'none',
         stroke: '#1f1a16',
-        'stroke-width': 2.1,
+        'stroke-width': 1.5,
         'stroke-linecap': 'round',
-      }),
-      createSvgEl('line', {
-        x1: 78,
-        y1: 96,
-        x2: 83,
-        y2: 135,
-        stroke: '#a5e0be',
-        'stroke-width': 4,
-        'stroke-linecap': 'round',
+        opacity: 0.45,
       })
     );
-    const qMark = createSvgEl('text', {
-      x: 120,
-      y: 43,
-      'text-anchor': 'middle',
-      fill: '#c84332',
-      'font-family': 'Fraunces, Georgia, serif',
-      'font-size': 18,
-      'font-weight': 900,
-    });
-    qMark.textContent = '?';
-    svg.append(qMark);
     return svg;
   }
 
-  if (artKey === 'sock') {
+  // Card 2 (PC — Sky): Pool lane lines, stylized freestyle swimmer, splash arcs & stopwatch
+  if (artKey === 'freestyle') {
     svg.append(
+      // Pool basin water bands
+      createSvgEl('rect', { x: 0, y: 0, width: 240, height: 180, fill: '#c5e2f7' }),
+      createSvgEl('rect', { x: 0, y: 42, width: 240, height: 98, fill: '#9ec6e8' }),
+      // Underwater dark-blue T lane guide line
+      createSvgEl('line', {
+        x1: 18,
+        y1: 94,
+        x2: 204,
+        y2: 94,
+        stroke: '#2b4f8c',
+        'stroke-width': 6,
+        opacity: 0.32,
+      }),
+      createSvgEl('line', {
+        x1: 204,
+        y1: 78,
+        x2: 204,
+        y2: 110,
+        stroke: '#2b4f8c',
+        'stroke-width': 6,
+        opacity: 0.32,
+      }),
+      // Top & bottom pool lane ropes with alternating buoys
+      createSvgEl('line', { x1: 0, y1: 42, x2: 240, y2: 42, stroke: '#1f1a16', 'stroke-width': 2.2 }),
+      createSvgEl('line', { x1: 0, y1: 140, x2: 240, y2: 140, stroke: '#1f1a16', 'stroke-width': 2.2 })
+    );
+
+    const laneColors = ['#c84332', '#fffdf7', '#e3b448', '#2b4f8c'];
+    for (let x = 14, i = 0; x < 236; x += 20, i += 1) {
+      const col = laneColors[i % laneColors.length];
+      svg.append(
+        createSvgEl('rect', {
+          x,
+          y: 38,
+          width: 12,
+          height: 8,
+          rx: 2,
+          fill: col,
+          stroke: '#1f1a16',
+          'stroke-width': 1.5,
+        }),
+        createSvgEl('rect', {
+          x,
+          y: 136,
+          width: 12,
+          height: 8,
+          rx: 2,
+          fill: col,
+          stroke: '#1f1a16',
+          'stroke-width': 1.5,
+        })
+      );
+    }
+
+    svg.append(
+      // Dynamic cream wake & speed lines behind swimmer
+      createSvgEl('path', {
+        d: 'M14 96 C32 88 52 92 70 98 M20 110 C42 106 60 110 78 112 M18 82 C34 80 48 82 62 86',
+        fill: 'none',
+        stroke: '#fffdf7',
+        'stroke-width': 2.6,
+        'stroke-linecap': 'round',
+      }),
+      // Stylized freestyle swimmer slicing left-to-right
+      // Kicking trail leg & torso
+      createSvgEl('path', {
+        d: 'M46 102 L94 92 L134 94 L126 108 L82 108 L46 110 Z',
+        fill: '#2b4f8c',
+        stroke: '#1f1a16',
+        'stroke-width': 2.2,
+        'stroke-linejoin': 'round',
+      }),
+      // Extended forward glide arm
+      createSvgEl('path', {
+        d: 'M130 94 L178 90 C184 90 185 97 178 98 L130 103 Z',
+        fill: '#fffdf7',
+        stroke: '#1f1a16',
+        'stroke-width': 2.1,
+        'stroke-linejoin': 'round',
+      }),
+      // High-elbow recovery stroke arm arcing above surface
+      createSvgEl('path', {
+        d: 'M108 92 C112 70 128 62 146 72 L156 85 L146 88 L138 77 C129 73 122 77 118 93 Z',
+        fill: '#fffdf7',
+        stroke: '#1f1a16',
+        'stroke-width': 2.2,
+        'stroke-linejoin': 'round',
+      }),
+      // Swimmer head in sleek cap + goggles
+      createSvgEl('ellipse', {
+        cx: 136,
+        cy: 96,
+        rx: 13,
+        ry: 10,
+        fill: '#e3b448',
+        stroke: '#1f1a16',
+        'stroke-width': 2.2,
+      }),
+      createSvgEl('rect', {
+        x: 138,
+        y: 91,
+        width: 9,
+        height: 6,
+        rx: 2,
+        fill: '#1f1a16',
+      }),
+      // Dynamic splash arcs & droplets around forward entry
+      createSvgEl('path', {
+        d: 'M162 82 C169 72 180 70 188 76 M174 88 C184 82 194 84 200 92 M148 112 C160 116 174 114 186 108',
+        fill: 'none',
+        stroke: '#fffdf7',
+        'stroke-width': 2.8,
+        'stroke-linecap': 'round',
+      }),
+      createSvgEl('circle', { cx: 162, cy: 67, r: 3, fill: '#fffdf7', stroke: '#1f1a16', 'stroke-width': 1.4 }),
+      createSvgEl('circle', { cx: 186, cy: 66, r: 2.5, fill: '#fffdf7', stroke: '#1f1a16', 'stroke-width': 1.4 }),
+      createSvgEl('circle', { cx: 196, cy: 80, r: 2.2, fill: '#fffdf7', stroke: '#1f1a16', 'stroke-width': 1.3 }),
+      // Crisp tiny stopwatch tucked in upper-right
+      createSvgEl('rect', {
+        x: 199,
+        y: 25,
+        width: 10,
+        height: 6,
+        rx: 1.5,
+        fill: '#e3b448',
+        stroke: '#1f1a16',
+        'stroke-width': 1.8,
+      }),
       createSvgEl('circle', {
-        cx: 122,
-        cy: 92,
-        r: 62,
-        fill: '#eff6fc',
+        cx: 204,
+        cy: 49,
+        r: 18,
+        fill: '#e3b448',
         stroke: '#1f1a16',
         'stroke-width': 2.2,
       }),
       createSvgEl('circle', {
-        cx: 122,
-        cy: 92,
-        r: 50,
-        fill: '#c3ddf4',
-        stroke: '#2b4f8c',
-        'stroke-width': 1.5,
-        'stroke-dasharray': '5 4',
-      }),
-      createSvgEl('circle', { cx: 64, cy: 52, r: 7, fill: '#fffdf7', stroke: '#1f1a16', 'stroke-width': 1.5 }),
-      createSvgEl('circle', { cx: 178, cy: 48, r: 9, fill: '#fffdf7', stroke: '#1f1a16', 'stroke-width': 1.5 }),
-      createSvgEl('circle', { cx: 186, cy: 126, r: 6, fill: '#fffdf7', stroke: '#1f1a16', 'stroke-width': 1.5 }),
-      createSvgEl('path', {
-        d: 'M108 38 L142 42 L134 106 L160 122 C170 129 167 146 154 148 C142 150 126 142 104 128 C96 123 94 114 96 102 Z',
+        cx: 204,
+        cy: 49,
+        r: 13.5,
         fill: '#fffdf7',
-        stroke: '#1f1a16',
-        'stroke-width': 2.5,
-        'stroke-linejoin': 'round',
-      }),
-      createSvgEl('path', {
-        d: 'M108 38 L142 42 L140 56 L106 52 Z',
-        fill: '#2b4f8c',
-        stroke: '#1f1a16',
-        'stroke-width': 2,
-      }),
-      createSvgEl('path', {
-        d: 'M104 66 L138 70 L137 79 L103 75 Z',
-        fill: '#c84332',
-      }),
-      createSvgEl('path', {
-        d: 'M101 85 L136 89 L135 97 L100 93 Z',
-        fill: '#e3b448',
-      }),
-      createSvgEl('path', {
-        d: 'M98 106 C106 108 110 116 104 126 C97 122 95 114 98 106 Z',
-        fill: '#e3b448',
         stroke: '#1f1a16',
         'stroke-width': 1.6,
       }),
-      createSvgEl('path', {
-        d: 'M149 116 L160 122 C170 129 167 146 154 148 L144 146 C152 138 153 125 149 116 Z',
-        fill: '#c84332',
+      createSvgEl('line', {
+        x1: 204,
+        y1: 49,
+        x2: 204,
+        y2: 39,
         stroke: '#1f1a16',
-        'stroke-width': 1.8,
-      })
+        'stroke-width': 1.9,
+        'stroke-linecap': 'round',
+      }),
+      createSvgEl('line', {
+        x1: 204,
+        y1: 49,
+        x2: 212,
+        y2: 45,
+        stroke: '#c84332',
+        'stroke-width': 2,
+        'stroke-linecap': 'round',
+      }),
+      createSvgEl('circle', { cx: 204, cy: 49, r: 2, fill: '#1f1a16' })
     );
     return svg;
   }
 
-  if (artKey === 'tape') {
+  // Card 3 (SR — Rose/Mauve): Gig-poster guitar silhouette, spinning vinyl, soundwaves & stars
+  if (artKey === 'manonegra') {
     svg.append(
-      createSvgEl('path', {
-        d: 'M0 132 L240 96 L240 180 L0 180 Z',
-        fill: '#efc7dd',
+      // Diagonal vintage gig-poster stripe
+      createSvgEl('polygon', {
+        points: '0,126 240,56 240,180 0,180',
+        fill: '#ecc0d7',
       }),
-      createSvgEl('path', {
-        d: 'M132 52 L206 46 L201 55 L208 62 L202 70 L207 78 L136 82 Z',
-        fill: 'rgba(255, 253, 247, 0.78)',
-        stroke: '#1f1a16',
-        'stroke-width': 2,
-        'stroke-linejoin': 'round',
-      }),
-      createSvgEl('path', {
-        d: 'M56 144 C56 88 86 52 122 52 C154 52 172 78 172 110 L188 124 L188 144 Z',
-        fill: '#e3b448',
-        stroke: '#1f1a16',
-        'stroke-width': 2.5,
-        'stroke-linejoin': 'round',
-      }),
-      createSvgEl('path', {
-        d: 'M182 120 L191 124 L184 128 L191 132 L184 136 L191 140 L184 144',
-        fill: '#c5c1b8',
-        stroke: '#1f1a16',
-        'stroke-width': 1.8,
-        'stroke-linejoin': 'round',
-      }),
+      // Spinning black vinyl disc on right
       createSvgEl('circle', {
-        cx: 112,
-        cy: 100,
-        r: 36,
-        fill: '#fffdf7',
-        stroke: '#1f1a16',
-        'stroke-width': 2.4,
-      }),
-      createSvgEl('circle', {
-        cx: 112,
-        cy: 100,
-        r: 17,
-        fill: '#e8b2cf',
+        cx: 158,
+        cy: 96,
+        r: 52,
+        fill: '#1f1a16',
         stroke: '#1f1a16',
         'stroke-width': 2.2,
       }),
-      createSvgEl('path', {
-        d: 'M62 40 L65 48 L73 51 L65 54 L62 62 L59 54 L51 51 L59 48 Z',
+      createSvgEl('circle', {
+        cx: 158,
+        cy: 96,
+        r: 42,
+        fill: 'none',
+        stroke: '#f7dfec',
+        'stroke-width': 1.2,
+        'stroke-dasharray': '14 8',
+      }),
+      createSvgEl('circle', {
+        cx: 158,
+        cy: 96,
+        r: 31,
+        fill: 'none',
+        stroke: '#f7dfec',
+        'stroke-width': 1.2,
+        'stroke-dasharray': '10 10',
+      }),
+      createSvgEl('circle', {
+        cx: 158,
+        cy: 96,
+        r: 17,
+        fill: '#c84332',
+        stroke: '#fffdf7',
+        'stroke-width': 1.8,
+      }),
+      createSvgEl('circle', {
+        cx: 158,
+        cy: 96,
+        r: 4,
         fill: '#fffdf7',
         stroke: '#1f1a16',
-        'stroke-width': 1.3,
+        'stroke-width': 1.4,
+      }),
+      // Radiating ink & vermilion soundwave arcs
+      createSvgEl('path', {
+        d: 'M42 74 C32 88 32 110 42 124 M30 66 C18 84 18 114 30 132',
+        fill: 'none',
+        stroke: '#1f1a16',
+        'stroke-width': 2.2,
+        'stroke-linecap': 'round',
       }),
       createSvgEl('path', {
-        d: 'M198 92 L200 98 L206 100 L200 102 L198 108 L196 102 L190 100 L196 98 Z',
+        d: 'M198 34 C210 44 216 58 216 74 M208 26 C222 38 228 54 228 74',
+        fill: 'none',
+        stroke: '#c84332',
+        'stroke-width': 2.2,
+        'stroke-linecap': 'round',
+      }),
+      // Bold tilted inked guitar silhouette crossing foreground
+      createSvgEl('g', { transform: 'rotate(-26 104 106)' }),
+      // Small red & ink gig-poster stars
+      createSvgEl('path', {
+        d: 'M198 134 L201 141 L208 144 L201 147 L198 154 L195 147 L188 144 L195 141 Z',
+        fill: '#c84332',
+        stroke: '#1f1a16',
+        'stroke-width': 1.4,
+        'stroke-linejoin': 'round',
+      }),
+      createSvgEl('path', {
+        d: 'M148 26 L150 32 L156 34 L150 36 L148 42 L146 36 L140 34 L146 32 Z',
+        fill: '#1f1a16',
+      }),
+      createSvgEl('path', {
+        d: 'M42 146 L44 151 L49 153 L44 155 L42 160 L40 155 L35 153 L40 151 Z',
         fill: '#e3b448',
         stroke: '#1f1a16',
-        'stroke-width': 1.2,
+        'stroke-width': 1.3,
+        'stroke-linejoin': 'round',
       })
     );
+
+    // Populate tilted guitar group cleanly
+    const guitarGroup = svg.querySelector('g');
+    if (guitarGroup) {
+      guitarGroup.append(
+        // Guitar neck & headstock
+        createSvgEl('rect', {
+          x: 99,
+          y: 26,
+          width: 10,
+          height: 66,
+          rx: 2,
+          fill: '#e3b448',
+          stroke: '#1f1a16',
+          'stroke-width': 2.2,
+        }),
+        createSvgEl('path', {
+          d: 'M96 14 L112 14 L110 28 L98 28 Z',
+          fill: '#1f1a16',
+          stroke: '#1f1a16',
+          'stroke-width': 2,
+          'stroke-linejoin': 'round',
+        }),
+        createSvgEl('circle', { cx: 95, cy: 19, r: 2, fill: '#fffdf7', stroke: '#1f1a16', 'stroke-width': 1 }),
+        createSvgEl('circle', { cx: 95, cy: 24, r: 2, fill: '#fffdf7', stroke: '#1f1a16', 'stroke-width': 1 }),
+        createSvgEl('circle', { cx: 113, cy: 19, r: 2, fill: '#fffdf7', stroke: '#1f1a16', 'stroke-width': 1 }),
+        createSvgEl('circle', { cx: 113, cy: 24, r: 2, fill: '#fffdf7', stroke: '#1f1a16', 'stroke-width': 1 }),
+        // Guitar double-bout body
+        createSvgEl('path', {
+          d: 'M104 86 C86 86 78 96 82 108 C84 114 82 118 76 125 C68 136 74 156 104 156 C134 156 140 136 132 125 C126 118 124 114 126 108 C130 96 122 86 104 86 Z',
+          fill: '#c84332',
+          stroke: '#1f1a16',
+          'stroke-width': 2.4,
+          'stroke-linejoin': 'round',
+        }),
+        // Cream pickguard accent
+        createSvgEl('path', {
+          d: 'M112 95 C122 98 124 110 118 122 C125 130 124 142 112 146 L110 124 Z',
+          fill: '#fffdf7',
+          stroke: '#1f1a16',
+          'stroke-width': 1.6,
+          'stroke-linejoin': 'round',
+        }),
+        // Soundhole & bridge
+        createSvgEl('circle', {
+          cx: 104,
+          cy: 112,
+          r: 10.5,
+          fill: '#1f1a16',
+          stroke: '#e3b448',
+          'stroke-width': 2,
+        }),
+        createSvgEl('rect', {
+          x: 93,
+          y: 134,
+          width: 22,
+          height: 6,
+          rx: 1.5,
+          fill: '#1f1a16',
+        }),
+        // Guitar strings
+        createSvgEl('line', { x1: 102, y1: 28, x2: 102, y2: 134, stroke: '#fffdf7', 'stroke-width': 1 }),
+        createSvgEl('line', { x1: 106, y1: 28, x2: 106, y2: 134, stroke: '#fffdf7', 'stroke-width': 1 })
+      );
+    }
     return svg;
   }
 
-  // Card 4 (UR): Open mini encyclopedia with bookmark & stamped "!" badge
+  // Card 4 (UR — Coral/Peach): Sleek deep-navy & electric-blue esports crest, energy lines & headset/controller nod
   svg.append(
-    createSvgEl('rect', { x: 0, y: 132, width: 240, height: 48, fill: '#f3c3b4' }),
-    createSvgEl('line', { x1: 0, y1: 132, x2: 240, y2: 132, stroke: '#1f1a16', 'stroke-width': 2 }),
-    createSvgEl('path', {
-      d: 'M34 62 L120 74 L206 62 L212 142 L120 152 L28 142 Z',
-      fill: '#2b4f8c',
+    // Crisp editorial ink inner poster border
+    createSvgEl('rect', {
+      x: 12,
+      y: 10,
+      width: 216,
+      height: 160,
+      rx: 6,
+      fill: '#f6d2c6',
       stroke: '#1f1a16',
-      'stroke-width': 2.4,
+      'stroke-width': 2,
+    }),
+    // Crossed stylized electric-blue & navy energy lines behind shield
+    createSvgEl('path', {
+      d: 'M30 144 L96 86 L144 96 L210 36',
+      fill: 'none',
+      stroke: '#2b7fff',
+      'stroke-width': 6.5,
+      'stroke-linecap': 'round',
       'stroke-linejoin': 'round',
     }),
     createSvgEl('path', {
-      d: 'M42 54 Q80 48 120 66 L120 144 Q80 128 38 134 Z',
-      fill: '#fffdf7',
+      d: 'M30 144 L96 86 L144 96 L210 36',
+      fill: 'none',
       stroke: '#1f1a16',
-      'stroke-width': 2.2,
+      'stroke-width': 2,
+      'stroke-linecap': 'round',
       'stroke-linejoin': 'round',
     }),
     createSvgEl('path', {
-      d: 'M198 54 Q160 48 120 66 L120 144 Q160 128 202 134 Z',
-      fill: '#f8efc8',
-      stroke: '#1f1a16',
-      'stroke-width': 2.2,
+      d: 'M34 42 L98 96 L142 84 L208 140',
+      fill: 'none',
+      stroke: '#13223f',
+      'stroke-width': 5.5,
+      'stroke-linecap': 'round',
       'stroke-linejoin': 'round',
     }),
     createSvgEl('path', {
-      d: 'M52 74 L106 80 M50 86 L106 92 M50 98 L98 104 M50 110 L102 116 M134 80 L188 74 M134 92 L186 86 M134 104 L182 98 M134 116 L176 110',
-      stroke: '#1f1a16',
+      d: 'M34 42 L98 96 L142 84 L208 140',
+      fill: 'none',
+      stroke: '#7cc0ff',
       'stroke-width': 1.8,
       'stroke-linecap': 'round',
-      opacity: 0.6,
-    }),
-    createSvgEl('path', {
-      d: 'M148 56 L162 54 L162 112 L155 104 L148 112 Z',
-      fill: '#c84332',
-      stroke: '#1f1a16',
-      'stroke-width': 1.8,
       'stroke-linejoin': 'round',
     }),
-    createSvgEl('circle', {
-      cx: 174,
-      cy: 38,
-      r: 17,
-      fill: '#c84332',
+    // Esports headset headband arching around crest
+    createSvgEl('path', {
+      d: 'M68 86 C68 42 90 22 120 22 C150 22 172 42 172 86',
+      fill: 'none',
+      stroke: '#1f1a16',
+      'stroke-width': 7.5,
+      'stroke-linecap': 'round',
+    }),
+    createSvgEl('path', {
+      d: 'M68 86 C68 42 90 22 120 22 C150 22 172 42 172 86',
+      fill: 'none',
+      stroke: '#2b7fff',
+      'stroke-width': 3.2,
+      'stroke-linecap': 'round',
+    }),
+    // Left & right headset earcups
+    createSvgEl('rect', {
+      x: 59,
+      y: 74,
+      width: 15,
+      height: 30,
+      rx: 6,
+      fill: '#13223f',
       stroke: '#1f1a16',
       'stroke-width': 2.2,
-    })
+    }),
+    createSvgEl('rect', {
+      x: 166,
+      y: 74,
+      width: 15,
+      height: 30,
+      rx: 6,
+      fill: '#13223f',
+      stroke: '#1f1a16',
+      'stroke-width': 2.2,
+    }),
+    createSvgEl('line', {
+      x1: 66.5,
+      y1: 81,
+      x2: 66.5,
+      y2: 97,
+      stroke: '#62b6ff',
+      'stroke-width': 2.4,
+      'stroke-linecap': 'round',
+    }),
+    createSvgEl('line', {
+      x1: 173.5,
+      y1: 81,
+      x2: 173.5,
+      y2: 97,
+      stroke: '#62b6ff',
+      'stroke-width': 2.4,
+      'stroke-linecap': 'round',
+    }),
+    // Geometric deep-navy esports crest / shield (generic, no trademark logo)
+    createSvgEl('path', {
+      d: 'M120 32 L162 48 L156 108 L120 152 L84 108 L78 48 Z',
+      fill: '#13223f',
+      stroke: '#1f1a16',
+      'stroke-width': 2.6,
+      'stroke-linejoin': 'round',
+    }),
+    // Electric-blue faceted inner shield contour
+    createSvgEl('path', {
+      d: 'M120 40 L154 53 L149 104 L120 142 L91 104 L86 53 Z',
+      fill: '#1c3b72',
+      stroke: '#62b6ff',
+      'stroke-width': 2,
+      'stroke-linejoin': 'round',
+    }),
+    // Sharp geometric chevron & lightning diamond center motif
+    createSvgEl('polygon', {
+      points: '120,52 141,76 120,100 99,76',
+      fill: '#2b7fff',
+      stroke: '#fffdf7',
+      'stroke-width': 2,
+      'stroke-linejoin': 'round',
+    }),
+    createSvgEl('polygon', {
+      points: '120,62 131,76 120,90 109,76',
+      fill: '#fffdf7',
+      stroke: '#13223f',
+      'stroke-width': 1.6,
+      'stroke-linejoin': 'round',
+    }),
+    // Stylized controller D-pad (left) & 4-button cluster (right) in lower shield base
+    createSvgEl('path', {
+      d: 'M104 114 H114 M109 109 V119',
+      stroke: '#fffdf7',
+      'stroke-width': 2.6,
+      'stroke-linecap': 'round',
+    }),
+    createSvgEl('circle', { cx: 131, cy: 110, r: 2.1, fill: '#62b6ff' }),
+    createSvgEl('circle', { cx: 131, cy: 118, r: 2.1, fill: '#62b6ff' }),
+    createSvgEl('circle', { cx: 127, cy: 114, r: 2.1, fill: '#fffdf7' }),
+    createSvgEl('circle', { cx: 135, cy: 114, r: 2.1, fill: '#fffdf7' })
   );
-  const bang = createSvgEl('text', {
-    x: 174,
-    y: 45,
-    'text-anchor': 'middle',
-    fill: '#fffdf7',
-    'font-family': 'Fraunces, Georgia, serif',
-    'font-size': 21,
-    'font-weight': 900,
-  });
-  bang.textContent = '!';
-  svg.append(bang);
   return svg;
 }
 
@@ -532,7 +931,7 @@ function createCardArtworkSvg(artKey) {
  *   desc: string,
  *   atk: string,
  *   def: string,
- *   artKey?: 'tupperware' | 'sock' | 'tape' | 'encyclopedia',
+ *   artKey?: 'openwater' | 'freestyle' | 'manonegra' | 'esports',
  *   artworkNode?: HTMLElement
  * }} spec
  * @returns {HTMLDivElement}
@@ -567,6 +966,8 @@ function buildCollectorCard(spec) {
   titleEl.className = 'theme-wikimaster__card-title';
   if (spec.rarity === 'l' && spec.title.length >= 9) {
     titleEl.classList.add('is-long-name');
+  } else if (spec.title.length >= 26) {
+    titleEl.classList.add('wm-card-title--long');
   }
   titleEl.textContent = spec.title;
 
@@ -1046,7 +1447,7 @@ export function renderTheme(container, { target, onReveal }) {
     const legendaryCard = buildCollectorCard({
       rarity: 'l',
       title: target.displayName,
-      desc: 'entité rare tirée au sort pour le Secret Santa du 16 janvier',
+      desc: `Bon courage pour le projet ${target.displayName}, pire humain à mon goût`,
       atk: '9\u202f999',
       def: '9\u202f999',
       artworkNode: portraitNode,

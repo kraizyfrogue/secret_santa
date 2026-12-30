@@ -605,6 +605,8 @@
   display: flex;
   flex-direction: column;
   gap: 0.22rem;
+  min-height: 0;
+  margin-bottom: 0.25rem;
 }
 
 .theme-wikimaster .theme-wikimaster__card-title {
@@ -617,24 +619,38 @@
   word-break: break-word;
 }
 
+.theme-wikimaster .theme-wikimaster__card-title.wm-card-title--long {
+  font-size: clamp(0.76rem, 3.2vw, 0.88rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
 .theme-wikimaster .theme-wikimaster__card--l .theme-wikimaster__card-title {
-  font-size: clamp(1.18rem, 5vw, 1.4rem);
+  font-size: clamp(1.14rem, 4.8vw, 1.34rem);
   font-weight: 900;
 }
 
 .theme-wikimaster .theme-wikimaster__card--l .theme-wikimaster__card-title.is-long-name {
-  font-size: clamp(1.04rem, 4.3vw, 1.22rem);
+  font-size: clamp(1rem, 4.1vw, 1.18rem);
 }
 
 .theme-wikimaster .theme-wikimaster__card-desc {
   font-family: var(--font-sans);
-  font-size: clamp(0.72rem, 2.9vw, 0.79rem);
-  line-height: 1.28;
+  font-size: clamp(0.69rem, 2.8vw, 0.77rem);
+  line-height: 1.24;
   color: rgba(31, 26, 22, 0.88);
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.theme-wikimaster .theme-wikimaster__card--l .theme-wikimaster__card-desc {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  font-size: clamp(0.69rem, 2.8vw, 0.76rem);
+  line-height: 1.24;
 }
 
 /* Bottom Stat Strip: Left Crossed Swords ATK | Right Shield DEF */
